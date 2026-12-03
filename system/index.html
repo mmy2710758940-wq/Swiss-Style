@@ -7,6 +7,7 @@
 <title>KDS · Swiss Style 知识蒸馏工作台</title>
 <script src="vendor/d3.v7.9.0.min.js"></script>
 <script src="data/graph-data.js"></script>
+<script src="data/workflow-data.js"></script>
 <style>
 :root{
   color-scheme:dark;
@@ -242,6 +243,82 @@ button{font:inherit;color:inherit;cursor:pointer}
 .src-table td small{display:block;color:var(--muted);font-size:9.5px;font-family:var(--mono)}
 .grp{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:4px;background:rgba(149,112,255,.1);color:#c9b6ff;border:1px solid rgba(149,112,255,.22)}
 
+/* ---------- Runtime Workflow ---------- */
+.wf-view.active{display:flex;flex-direction:column;overflow:hidden}
+.wf-topbar{height:52px;min-height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--rule);background:rgba(6,17,30,.75);flex-wrap:wrap}
+.wf-topbar .wf-title{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap}
+.wf-topbar .wf-title small{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);margin-left:8px}
+.wf-ctrl{margin-left:auto;display:flex;align-items:center;gap:8px}
+.wf-ctrl button{height:30px;padding:0 11px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--secondary);font-size:11.5px}
+.wf-ctrl button:hover{color:var(--ice);border-color:var(--cyan)}
+.wf-ctrl button.primary{background:rgba(53,217,255,.12);border-color:rgba(53,217,255,.5);color:var(--ice)}
+.wf-ctrl .wf-step-label{font-family:var(--mono);font-size:10.5px;color:var(--secondary);min-width:118px;text-align:right}
+.wf-ctrl .wf-step-label b{color:var(--cyan)}
+.wf-canvas{flex:1;position:relative;min-height:0;overflow:auto;
+  background-color:#030b17;
+  background-image:linear-gradient(rgba(90,160,210,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(90,160,210,.055) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.wf-canvas::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(600px 400px at 6% 28%,rgba(50,227,188,.09),transparent 60%),radial-gradient(700px 460px at 88% 40%,rgba(53,217,255,.08),transparent 60%)}
+.wf-inner{position:relative;min-width:960px;min-height:560px;height:100%;overflow:hidden}
+#wfSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.wf-edge{fill:none;stroke-width:1.15;stroke-opacity:.42;transition:stroke-opacity .25s,stroke-width .25s}
+.wf-edge.hi{stroke-opacity:1;stroke-width:2.6;filter:drop-shadow(0 0 5px currentColor)}
+.wf-edge.dim{stroke-opacity:.07}
+.wf-edge.active{stroke-opacity:.85;stroke-width:2.2}
+.wf-dot{pointer-events:none;filter:drop-shadow(0 0 4px currentColor)}
+.wf-cols{position:absolute;inset:0;display:grid;grid-template-columns:170px 60px 178px 178px 178px;gap:14px;justify-content:space-between;align-items:start;padding:30px 18px 18px;z-index:2;pointer-events:none}
+.wf-col{display:flex;flex-direction:column;gap:8px;height:100%;justify-content:space-evenly;pointer-events:none}
+.wf-stage-head{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--muted);white-space:nowrap;text-align:center;margin-bottom:4px}
+.wf-stage-head b{color:var(--c)}
+.wf-card{position:relative;pointer-events:auto;border:1px solid var(--border);border-radius:6px;background:linear-gradient(160deg,rgba(10,28,45,.97),rgba(6,18,31,.97));overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.wf-card:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 8px 26px rgba(0,0,0,.4)}
+.wf-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 11px var(--c)}
+.wf-card.sel::before{width:5px}
+.wf-card.sel{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 24px rgba(53,217,255,.18)}
+.wf-card-head{display:flex;align-items:center;justify-content:space-between;padding:4px 7px;background:color-mix(in srgb,var(--c) 22%,transparent);border-bottom:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.wf-card-head b{font-family:var(--mono);font-size:9px;letter-spacing:.02em;color:#eaf9ff}
+.wf-card-head em{font-family:var(--mono);font-style:normal;font-size:8.5px;color:var(--c)}
+.wf-fields{padding:3px 8px 4px}
+.wf-field{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:9px;line-height:1.6;color:var(--secondary)}
+.wf-field span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wf-field b{color:var(--ice);font-weight:600;font-size:10px;white-space:nowrap}
+.wf-field i{position:absolute;left:0;bottom:1px;height:2px;border-radius:2px;background:var(--c);opacity:.55;transition:width .5s}
+.wf-card-foot{display:flex;justify-content:space-between;align-items:center;padding:3px 8px 4px;border-top:1px dashed var(--rule);font-size:8.5px;color:var(--muted)}
+.wf-status{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em}
+.wf-status.idle{color:var(--muted)}
+.wf-status.run{color:var(--warning);animation:pulse 1s infinite}
+.wf-status.done{color:var(--mint)}
+.wf-bus-col{justify-content:center}
+.wf-bus{position:relative;pointer-events:auto;border:1px solid var(--border);border-radius:5px;background:rgba(4,14,26,.85);overflow:hidden}
+.wf-bus-head{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--ice);padding:5px 4px;text-align:center;border-bottom:1px solid var(--border);background:rgba(166,236,255,.08)}
+.wf-bus-row{position:relative;display:flex;align-items:center;gap:3px;padding:0 5px;height:22px;border-bottom:1px solid rgba(40,68,91,.35);font-family:var(--mono);font-size:7.5px;color:var(--secondary);cursor:pointer}
+.wf-bus-row:last-child{border-bottom:0}
+.wf-bus-row:hover,.wf-bus-row.active{background:rgba(53,217,255,.08);color:var(--ice)}
+.wf-bus-row .bus-id{color:var(--cyan);flex:0 0 20px}
+.wf-bus-row .bus-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wf-bus-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--ice);box-shadow:0 0 8px var(--cyan);top:50%;transform:translateY(-50%)}
+.wf-bus-dot.l{left:-3px}.wf-bus-dot.r{right:-3px}
+.wf-bus-row.active .wf-bus-dot{background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.wf-bus-foot{font-family:var(--mono);font-size:8px;color:var(--muted);padding:4px;text-align:center;border-top:1px solid var(--border)}
+.wf-detail{position:absolute;top:0;right:0;bottom:0;width:326px;max-width:90%;transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  background:rgba(7,20,35,.98);border-left:1px solid var(--border);box-shadow:-18px 0 50px rgba(0,0,0,.5);overflow:auto;z-index:20;padding:18px}
+.wf-detail.visible{transform:translateX(0)}
+.wf-detail .wf-close{position:absolute;right:12px;top:12px;width:26px;height:26px;border:1px solid var(--border);border-radius:6px;background:none;color:var(--muted);font-size:16px;line-height:1}
+.wf-detail .wf-close:hover{color:var(--text);border-color:var(--cyan)}
+.wf-detail h3{margin:4px 0 4px;font-size:16px;font-family:var(--mono);color:var(--ice)}
+.wf-detail .wf-sub{color:var(--muted);font-size:11px;margin-bottom:12px}
+.wf-detail p{color:var(--secondary);font-size:12px;margin:0 0 12px}
+.wf-detail h4{margin:16px 0 8px;font-size:10px;font-family:var(--mono);letter-spacing:.12em;color:var(--cyan)}
+.wf-dtable{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:10px}
+.wf-dtable td{padding:5px 4px;border-bottom:1px dashed var(--rule);color:var(--secondary)}
+.wf-dtable td:last-child{text-align:right;color:var(--ice)}
+.wf-dtable td.mid{text-align:right;color:var(--mint);width:74px}
+.wf-dtable th{text-align:left;font-weight:500;color:var(--muted);font-size:9px;padding:4px;border-bottom:1px solid var(--border)}
+.wf-dtable th:nth-child(2),.wf-dtable th:nth-child(3){text-align:right}
+.wf-hint{position:absolute;left:16px;bottom:14px;font-family:var(--mono);font-size:9px;color:var(--muted);z-index:3;pointer-events:none;opacity:.7}
+
 @media(max-width:900px){
   .metrics{grid-template-columns:repeat(2,1fr)}
   .pipeline,.two-col,.struct-grid{grid-template-columns:1fr}
@@ -262,6 +339,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <nav class="main-nav" id="nav">
     <button data-view="overview" class="active">总览<small>OVERVIEW</small></button>
     <button data-view="graph">知识元图谱<small>GRAPH</small></button>
+    <button data-view="workflow">运行工作流<small>WORKFLOW</small></button>
     <button data-view="structure">知识结构<small>STRUCTURE</small></button>
     <button data-view="sources">来源登记<small>SOURCES</small></button>
     <button data-view="method">标准与门禁<small>METHOD</small></button>
@@ -379,6 +457,30 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
   </section>
 
+  <!-- ============ WORKFLOW ============ -->
+  <section class="view wf-view" id="view-workflow">
+    <div class="wf-topbar">
+      <div class="wf-title">运行时状态工作流<small id="wfSubtitle"></small></div>
+      <div class="wf-ctrl">
+        <button id="wfPlay" class="primary" title="播放/暂停状态推进">▶ 播放</button>
+        <button id="wfReset" title="回到 IDLE">⟲ 复位</button>
+        <button id="wfStepBtn" title="单步推进">单步 →</button>
+        <span class="wf-step-label" id="wfStepLabel"></span>
+      </div>
+    </div>
+    <div class="wf-canvas" id="wfCanvas">
+      <div class="wf-inner" id="wfInner">
+        <svg id="wfSvg" aria-label="运行时状态流连线图"></svg>
+        <div class="wf-cols" id="wfCols"></div>
+        <div class="wf-hint">点击卡片查看字段 · 播放回放状态推进 · 悬停高亮数据路径</div>
+        <aside class="wf-detail" id="wfDetail" aria-label="状态卡详情">
+          <button class="wf-close" id="wfClose" aria-label="关闭">×</button>
+          <div id="wfDetailBody"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ STRUCTURE ============ -->
   <section class="view" id="view-structure"><div class="wrap">
     <div class="sec-title"><h2>知识结构</h2><small>KU → TOPIC → THEME → DIMENSION → DOMAIN</small></div>
@@ -465,11 +567,12 @@ const typeZh = t => (TYPE[t]&&TYPE[t].zh)||t;
 const nf = new Intl.NumberFormat('zh-CN');
 
 /* ---------- Nav ---------- */
-const views=['overview','graph','structure','sources','method'];
+const views=['overview','graph','structure','sources','method','workflow'];
 function switchView(v){
   document.querySelectorAll('.main-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   views.forEach(x=>document.getElementById('view-'+x).classList.toggle('active',x===v));
   if(v==='graph') setTimeout(()=>{graphResize();if(sim)sim.alpha(0.35).restart();},60);
+  if(v==='workflow') wfActivate(); else wfDeactivate();
   if(v==='structure') renderStructure();
 }
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)switchView(b.dataset.view);});
@@ -769,10 +872,220 @@ function fillSources(){
     <p style="color:var(--muted);font-size:11px">注：机械通过只表示格式与拓扑合法，不替代语义审阅。部分证据为单源，已诚实降级为 source_backed。</p>`;
 }
 
+/* ---------- Runtime Workflow ---------- */
+const W = window.KDS_WORKFLOW_DATA;
+const wfInner=document.getElementById('wfInner'), wfSvg=document.getElementById('wfSvg');
+let wfReady=false, wfActive=false, wfStep=0, wfPlaying=false, wfTimer=null, wfSel=null;
+let wfEdges=[], wfDots=[], wfRaf=null, wfT=0;
+const wfCardEl={}, wfBusEl=[];
+
+function wfFmt(v){
+  if(typeof v==='number') return Number.isInteger(v)?nf.format(v):v.toFixed(2);
+  if(typeof v==='boolean') return v?'true':'false';
+  return String(v??'—');
+}
+function wfVal(c,i){
+  if(wfStep===0) return c.fields[i][1];
+  const doneStage=wfStep-1;
+  return (c.stage<=doneStage && W.runValues[c.id]) ? W.runValues[c.id][i] : c.fields[i][1];
+}
+function wfStatus(c){
+  if(wfStep===0) return 'idle';
+  const s=wfStep-1;
+  return c.stage<s ? 'done' : (c.stage===s ? 'run' : 'idle');
+}
+function wfFieldHtml(c){
+  return c.fields.map((f,i)=>{
+    const v=f[1], kind=f[2], max=f[3];
+    const pct=(kind==='ratio'||kind==='numeric')?Math.max(3,Math.min(100,(Number(v)||0)/(max||1)*100)):0;
+    return `<div class="wf-field"><span>${esc(f[0])}</span><b>${esc(wfFmt(v))}</b>${pct?`<i style="width:${pct}%"></i>`:''}</div>`;
+  }).join('');
+}
+function wfBuild(){
+  if(!W||wfReady) return;
+  document.getElementById('wfSubtitle').textContent=W.subtitle;
+  document.getElementById('wfCols').innerHTML=W.stages.map(st=>{
+    if(st.id===1){
+      return `<div class="wf-col wf-bus-col" data-stage="1">
+        <div class="wf-stage-head" style="--c:${st.color}"><b>${st.num}</b> ${st.name} · ${st.zh}</div>
+        <div class="wf-bus" id="wfBus">
+          <div class="wf-bus-head">STATE BUS</div>
+          ${W.bus.map((b,i)=>`<div class="wf-bus-row" data-bus="${i}" style="--c:${st.color}"><span class="wf-bus-dot l"></span><span class="bus-id">s${String(i).padStart(2,'0')}</span><span class="bus-name">${esc(b)}</span><span class="wf-bus-dot r"></span></div>`).join('')}
+          <div class="wf-bus-foot">${W.bus.length} FIELDS</div>
+        </div></div>`;
+    }
+    const cards=W.cards.filter(c=>c.stage===st.id);
+    return `<div class="wf-col" data-stage="${st.id}">
+      <div class="wf-stage-head" style="--c:${st.color};pointer-events:auto;cursor:pointer" data-jump="${st.id+1}" title="点击跳到此阶段"><b>${st.num}</b> ${st.name} · ${st.zh}</div>
+      ${cards.map(c=>`<div class="wf-card" data-id="${c.id}" style="--c:${c.color}">
+        <div class="wf-card-head"><b>${esc(c.title)}</b><em>${c.id}</em></div>
+        <div class="wf-fields">${wfFieldHtml(c)}</div>
+        <div class="wf-card-foot"><span>${esc(c.zh)}</span><span class="wf-status idle">IDLE</span></div>
+      </div>`).join('')}</div>`;
+  }).join('');
+  W.cards.forEach(c=>{wfCardEl[c.id]=wfInner.querySelector(`.wf-card[data-id="${c.id}"]`);});
+  W.bus.forEach((_,i)=>{wfBusEl[i]=wfInner.querySelector(`.wf-bus-row[data-bus="${i}"]`);});
+
+  wfInner.querySelectorAll('.wf-card').forEach(el=>el.addEventListener('click',()=>wfSelect('c'+el.dataset.id,el)));
+  wfInner.querySelectorAll('.wf-card').forEach(el=>el.addEventListener('mouseenter',()=>wfHover('c'+el.dataset.id)));
+  wfInner.querySelectorAll('.wf-card').forEach(el=>el.addEventListener('mouseleave',()=>wfHover(null)));
+  wfInner.querySelectorAll('.wf-bus-row').forEach(el=>el.addEventListener('click',()=>wfSelect('b'+el.dataset.bus,el)));
+  wfInner.querySelectorAll('.wf-bus-row').forEach(el=>el.addEventListener('mouseenter',()=>wfHover('b'+el.dataset.bus)));
+  wfInner.querySelectorAll('.wf-bus-row').forEach(el=>el.addEventListener('mouseleave',()=>wfHover(null)));
+  wfInner.querySelectorAll('[data-jump]').forEach(el=>el.addEventListener('click',()=>{wfStop();wfStep=+el.dataset.jump;wfUpdate();}));
+  document.getElementById('wfPlay').addEventListener('click',wfTogglePlay);
+  document.getElementById('wfReset').addEventListener('click',()=>{wfStop();wfStep=0;wfSelect(null);wfUpdate();});
+  document.getElementById('wfStepBtn').addEventListener('click',()=>{wfStop();if(wfStep<5)wfStep++;wfUpdate();});
+  document.getElementById('wfClose').addEventListener('click',()=>wfSelect(null));
+  window.addEventListener('resize',()=>{if(wfActive)setTimeout(wfDraw,80);});
+  wfReady=true;
+  wfUpdate();
+  requestAnimationFrame(()=>{wfDraw();wfStartDots();});
+}
+function wfPoint(el,side){
+  const a=wfInner.getBoundingClientRect(), r=el.getBoundingClientRect();
+  return side==='r' ? [r.left-a.left+r.width+3, r.top-a.top+r.height/2]
+                    : [r.left-a.left-3, r.top-a.top+r.height/2];
+}
+const wfKey = el => el.dataset.id ? 'c'+el.dataset.id : 'b'+el.dataset.bus;
+function wfAddEdge(from,to,stageFrom,stageTo,color){
+  const [x1,y1]=wfPoint(from,'r'), [x2,y2]=wfPoint(to,'l');
+  const dx=Math.max(46,(x2-x1)*0.55);
+  const d=`M${x1.toFixed(1)},${y1.toFixed(1)} C${(x1+dx).toFixed(1)},${y1.toFixed(1)} ${(x2-dx).toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',d);p.setAttribute('class','wf-edge');p.setAttribute('stroke',color);p.style.color=color;
+  const svgns='http://www.w3.org/2000/svg';
+  wfSvg.appendChild(p);
+  wfEdges.push({from,to,fromKey:wfKey(from),toKey:wfKey(to),stageFrom,stageTo,el:p,d});
+}
+function wfDraw(){
+  if(!wfReady) return;
+  wfSvg.innerHTML='';wfEdges=[];wfDots=[];
+  const proc=W.cards.filter(c=>c.stage===2||c.stage===3).map(c=>wfCardEl[c.id]);
+  const res=W.cards.filter(c=>c.stage===4).map(c=>wfCardEl[c.id]);
+  const inp=W.cards.filter(c=>c.stage===0).map(c=>wfCardEl[c.id]);
+  inp.forEach((el,i)=>{for(let k=0;k<4;k++){const b=i*4+k;wfAddEdge(el,wfBusEl[b],0,1,'#32e3bc');}});
+  W.bus.forEach((_,j)=>{
+    [j%proc.length,(j*3+1)%proc.length,(j*5+2)%proc.length].forEach(k=>{
+      wfAddEdge(wfBusEl[j],proc[k],1,W.cards.filter(c=>c.id===proc[k].dataset.id)[0].stage,'#6f9dff');
+    });
+  });
+  proc.forEach((el,k)=>{[k%4,(k+1)%4,(k*2)%4].forEach(j=>wfAddEdge(el,res[j],W.cards.filter(c=>c.id===el.dataset.id)[0].stage,4,'#9570ff'));});
+  const svgns='http://www.w3.org/2000/svg';
+  wfEdges.forEach((e,i)=>{
+    if(i%5!==0) return;
+    const c=document.createElementNS(svgns,'circle');
+    c.setAttribute('r','2.4');c.setAttribute('fill','#eaf9ff');c.setAttribute('class','wf-dot');c.style.color=e.el.getAttribute('stroke');
+    wfSvg.appendChild(c);
+    const len=e.el.getTotalLength();
+    wfDots.push({edge:e,el:c,len,t:(i*0.137)%1,speed:0.0012+(i%7)*0.00035,on:true});
+  });
+  wfApplyHighlight();wfApplyActive();
+}
+function wfHover(key){
+  wfSel=key;
+  wfInner.querySelectorAll('.wf-card').forEach(el=>el.classList.toggle('sel',key==='c'+el.dataset.id));
+  wfInner.querySelectorAll('.wf-bus-row').forEach(el=>el.classList.toggle('active',key==='b'+el.dataset.bus));
+  wfApplyHighlight();
+}
+function wfSelect(key,el){
+  wfSel=key;
+  wfInner.querySelectorAll('.wf-card').forEach(x=>x.classList.toggle('sel',x===el&&key.startsWith('c')));
+  wfInner.querySelectorAll('.wf-bus-row').forEach(x=>x.classList.toggle('active',x===el&&key.startsWith('b')));
+  wfApplyHighlight();
+  const panel=document.getElementById('wfDetail');
+  if(!key){panel.classList.remove('visible');return;}
+  panel.classList.add('visible');
+  if(key.startsWith('c')){
+    const c=W.cards.find(x=>'c'+x.id===key), st=W.stages[c.stage];
+    const rows=c.fields.map((f,i)=>`<tr><td>${esc(f[0])}</td><td class="mid">${esc(wfFmt(f[1]))}</td><td>${esc(wfFmt(W.runValues[c.id]?.[i]??f[1]))}</td><td>${esc(f[4])}</td></tr>`).join('');
+    const related=[...new Set(wfEdges.filter(e=>e.fromKey===key||e.toKey===key).flatMap(e=>[e.fromKey,e.toKey]).filter(k=>k.startsWith('b')).map(k=>+k.slice(1)))];
+    document.getElementById('wfDetailBody').innerHTML=`
+      <h3>${esc(c.title)}</h3><div class="wf-sub">NODE ${c.id} · ${st.num} ${st.name} / ${esc(c.zh)}</div>
+      <p>${esc(c.desc)}</p>
+      <h4>FIELDS · 字段（IDLE → RUN）</h4>
+      <table class="wf-dtable"><thead><tr><th>字段</th><th>IDLE</th><th>RUN</th><th style="text-align:left">含义</th></tr></thead><tbody>${rows}</tbody></table>
+      <h4>STATE BUS · 关联总线字段（${related.length}）</h4>
+      <p class="mono" style="font-size:10px;color:var(--ice)">${related.length?related.map(i=>`s${String(i).padStart(2,'0')} ${esc(W.bus[i])}`).join('　·　'):'—'}</p>
+      <h4>当前状态</h4><p class="mono" style="color:var(--mint)">${wfStatus(c).toUpperCase()}</p>`;
+  }else{
+    const i=+key.slice(1);
+    const linked=wfEdges.filter(e=>e.fromKey===key||e.toKey===key).map(e=>e.fromKey===key?e.toKey:e.fromKey).filter(k=>k.startsWith('c')).map(k=>W.cards.find(c=>'c'+c.id===k)?.title).filter(Boolean);
+    document.getElementById('wfDetailBody').innerHTML=`
+      <h3>s${String(i).padStart(2,'0')} · ${esc(W.bus[i])}</h3><div class="wf-sub">STATE BUS FIELD · 共享状态槽</div>
+      <p>总线字段在不同阶段之间传递状态，输入卡写入，解释/执行阶段读取并更新，结果卡最终消费。</p>
+      <h4>读写该字段的状态卡（${linked.length}）</h4>
+      <p class="mono" style="font-size:10px;color:var(--ice)">${linked.length?[...new Set(linked)].join('　·　'):'—'}</p>`;
+  }
+}
+function wfApplyHighlight(){
+  wfEdges.forEach(e=>{
+    const hit=wfSel && (e.fromKey===wfSel||e.toKey===wfSel);
+    e.el.classList.toggle('hi',!!hit);
+    e.el.classList.toggle('dim',!!wfSel&&!hit);
+  });
+  wfDots.forEach(d=>{d.on=(d.edge.el.classList.contains('hi')||(!wfSel&&d.edge.stageTo<=wfStep));d.el.style.display=d.on?'':'none';});
+}
+function wfApplyActive(){
+  wfEdges.forEach(e=>{
+    const a=wfStep-1;
+    e.el.classList.toggle('active',wfStep>0&&(e.stageFrom===a||e.stageTo===a)&&!wfSel);
+  });
+}
+function wfUpdate(){
+  if(!wfReady) return;
+  W.cards.forEach(c=>{
+    const el=wfCardEl[c.id], st=wfStatus(c);
+    const badge=el.querySelector('.wf-status');badge.textContent=st.toUpperCase();badge.className='wf-status '+st;
+    const fields=el.querySelectorAll('.wf-field');
+    c.fields.forEach((f,i)=>{
+      fields[i].querySelector('b').textContent=wfFmt(wfVal(c,i));
+      const bar=fields[i].querySelector('i');
+      if(bar&&(f[2]==='ratio'||f[2]==='numeric')){
+        bar.style.width=Math.max(3,Math.min(100,(Number(wfVal(c,i))||0)/(f[3]||1)*100))+'%';
+      }
+    });
+  });
+  const n=Math.min(W.bus.length,wfStep*4);
+  wfBusEl.forEach((el,i)=>el.classList.toggle('active',wfStep>0&&i<n));
+  wfApplyActive();wfApplyHighlight();
+  document.getElementById('wfStepLabel').innerHTML=wfStep===0?'待机 <b>IDLE</b>':
+    `${W.stages[wfStep-1].num} <b>${esc(W.stages[wfStep-1].name)}</b>`;
+}
+function wfStop(){wfPlaying=false;clearInterval(wfTimer);document.getElementById('wfPlay').textContent='▶ 播放';}
+function wfTogglePlay(){
+  if(wfPlaying){wfStop();return;}
+  if(wfStep>=5)wfStep=0;
+  wfPlaying=true;document.getElementById('wfPlay').textContent='⏸ 暂停';
+  wfTimer=setInterval(()=>{
+    if(wfStep>=5){wfStop();return;}
+    wfStep++;wfUpdate();
+  },1500);
+  wfUpdate();
+}
+function wfStartDots(){
+  if(wfRaf)return;
+  const tick=()=>{
+    wfRaf=requestAnimationFrame(tick);
+    if(!wfActive)return;
+    wfT++;
+    wfDots.forEach(d=>{
+      if(!d.on||!d.len)return;
+      d.t=(d.t+d.speed)%1;
+      const p=d.edge.el.getPointAtLength(d.t*d.len);
+      d.el.setAttribute('cx',p.x.toFixed(1));d.el.setAttribute('cy',p.y.toFixed(1));
+    });
+  };
+  wfRaf=requestAnimationFrame(tick);
+}
+function wfActivate(){wfBuild();wfActive=true;requestAnimationFrame(()=>{wfDraw();wfUpdate();});}
+function wfDeactivate(){wfActive=false;wfStop();}
+
 /* ---------- Boot ---------- */
 fillOverview();
 fillSources();
 initGraph();
+wfBuild();
 })();
 </script>
 </body>
