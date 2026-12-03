@@ -12,7 +12,7 @@
 |---|---|
 | 总览 | 统计指标、9 步蒸馏流水线、类型分布、八条原则、有效性说明 |
 | 知识元图谱 | **散点式动态力导向图**：节点光晕呼吸、关系流动光点、拖拽、缩放平移、类型筛选、搜索、邻接高亮、详情侧栏、时间轴演化回放 |
-| 运行工作流 | **运行时状态流**：按课程参考图复刻 5 阶段（INPUT STATE → STATE BUS → INTERPRET → EXECUTE → RESULTS）、17 张状态卡 + 20 字段总线；104 条流动曲线带光点；点击卡片看字段 IDLE/RUN 双值与关联总线，点击总线看读写卡片；播放/单步/复位可回放状态机推进 |
+| 运行工作流 | **知识库驱动的运行时状态流**：沿用课程参考图的 5 阶段骨架（INPUT STATE → STATE BUS → INTERPRET → EXECUTE → RESULTS），但字段值全部由本知识库统计派生（24 文献 / 46 KU / 56 关系 / 682 图片 / 置信度分布 / 校验错误数），不是示例数字。17 张状态卡 + 20 字段总线，104 条流动曲线带光点；点击卡片看字段 IDLE/RUN 双值、关联总线与**知识库映射**（知识元/文献可点击跳转到图谱与来源登记）；播放/单步/复位回放状态机；滚轮缩放、按钮缩放/适配、空白处拖拽平移 |
 | 知识结构 | KU → Topic(9) → Theme(5) → Dimension(3) → Domain(3) 五层涌现结构，多对多网状 |
 | 来源登记 | 24 篇文献、独立性分组、KU 引用数 |
 | 标准与门禁 | 分类判定顺序、证据状态派生、关系门禁、机械检查结果 |
@@ -33,7 +33,7 @@ system/
 │   ├── knowledge-units.json   语义数据源（Agent 撰写，唯一事实源）
 │   ├── graph-data.js          前端可直接加载的图谱数据（window.KDS_GRAPH_DATA）
 │   ├── graph.json             派生图谱数据
-│   └── workflow-data.js       运行时工作流数据（window.KDS_WORKFLOW_DATA）
+│   └── workflow-data.js       知识库驱动的工作流数据（window.KDS_WORKFLOW_DATA；{ref:...} 由 graph.json 统计解析）
 ├── scripts/
 │   └── build.py               机械派生：统计/校验/索引（不判语义）
 ├── vendor/
