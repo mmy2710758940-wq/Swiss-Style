@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .main-nav button small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.08em;opacity:.6}
 .header-tools{display:flex;align-items:center;gap:10px}
 .status-badge{display:flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--rule);border-radius:6px;
-  color:var(--mint);font-family:var(--mono);font-size:10px;background:rgba(50,227,188,.05)}
+  color:var(--mint);font-family:var(--mono);font-size:10px;background:rgba(50,227,188,.05);white-space:nowrap}
 .status-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
 .header-search{display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;
@@ -327,6 +327,55 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wf-zoom button{width:28px;padding:0;font-size:15px;line-height:1}
 .wf-zoom .wf-zoom-label{font-family:var(--mono);font-size:10px;color:var(--ice);min-width:42px;text-align:center}
 .wf-hint{position:absolute;left:16px;bottom:14px;font-family:var(--mono);font-size:9px;color:var(--muted);z-index:3;pointer-events:none;opacity:.7}
+.wf-replay-badge{font-family:var(--mono);font-size:9px;color:var(--mint);border:1px solid rgba(50,227,188,.35);border-radius:5px;padding:3px 7px;background:rgba(50,227,188,.07);display:none}
+.wf-replay-badge.on{display:inline-block}
+
+/* ---------- Run archive ---------- */
+.run-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:2px 0 18px;flex-wrap:wrap}
+.run-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--cyan);margin-bottom:6px}
+.run-head h2{margin:0;font-size:28px;letter-spacing:-.02em;font-weight:750}
+.run-head h2 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.run-sub{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-top:6px}
+.run-tools{display:flex;gap:9px;align-items:center}
+.run-input,.run-select{height:34px;border:1px solid var(--border);border-radius:8px;background:rgba(7,20,35,.75);color:var(--text);font-size:11.5px;padding:0 11px;outline:none}
+.run-input{width:210px;font-family:var(--mono)}
+.run-select{width:126px;font-family:var(--ui)}
+.run-input:focus,.run-select:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(53,217,255,.12)}
+.run-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px;background:rgba(7,20,35,.55)}
+.run-stat{padding:16px 20px;border-right:1px solid var(--border)}
+.run-stat:last-child{border-right:0}
+.run-stat span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.run-stat b{display:block;font-family:var(--mono);font-size:32px;line-height:1.25;font-weight:650;margin-top:2px}
+.run-stat b.c{color:var(--ice)}.run-stat b.d{color:var(--mint)}.run-stat b.p{color:var(--warning)}
+.run-table-wrap{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:rgba(7,20,35,.5)}
+.run-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.run-table th{text-align:left;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.03em;color:var(--muted);padding:12px 14px;background:rgba(11,29,49,.75);border-bottom:1px solid var(--border)}
+.run-table td{padding:14px;border-bottom:1px solid var(--rule);color:var(--secondary);vertical-align:middle;overflow:hidden;text-overflow:ellipsis}
+.run-table tr:last-child td{border-bottom:0}
+.run-table tbody tr.main:hover{background:rgba(53,217,255,.045)}
+.run-id{font-family:var(--mono);font-size:12px;color:var(--ice);font-weight:650}
+.run-id small{display:block;color:var(--muted);font-size:9px;font-weight:400;letter-spacing:.06em}
+.run-flow{color:var(--text);font-weight:600}
+.run-flow small{display:block;color:var(--muted);font-size:9px;font-family:var(--mono);font-weight:400}
+.run-time{font-family:var(--mono);font-size:10.5px;color:var(--ice)}
+.run-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-family:var(--mono);padding:3px 8px;border-radius:20px;border:1px solid}
+.run-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.run-badge.done{color:var(--mint);border-color:rgba(50,227,188,.3);background:rgba(50,227,188,.06)}
+.run-badge.pending{color:var(--warning);border-color:rgba(244,199,104,.3);background:rgba(244,199,104,.06)}
+.run-badge.review{color:var(--violet);border-color:rgba(149,112,255,.3);background:rgba(149,112,255,.06)}
+.run-btn{font-family:var(--mono);font-size:10.5px;padding:6px 12px;border:1px solid var(--border);border-radius:6px;background:rgba(53,217,255,.04);color:var(--ice);white-space:nowrap}
+.run-btn:hover{background:rgba(53,217,255,.14);border-color:var(--cyan)}
+.run-detail td{background:rgba(4,14,26,.72);padding:14px 18px}
+.run-detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 18px;margin-bottom:10px}
+.run-detail-grid div span{display:block;font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.06em}
+.run-detail-grid div b{font-family:var(--mono);font-size:12px;color:var(--ice);font-weight:500}
+.run-note{color:var(--secondary);font-size:11.5px;margin:6px 0 9px}
+.run-chips{display:flex;flex-wrap:wrap;gap:6px}
+.run-chip{font-family:var(--mono);font-size:9px;padding:3px 7px;border-radius:5px;border:1px solid rgba(53,217,255,.28);background:rgba(53,217,255,.06);color:var(--ice)}
+.run-chip.src{border-color:rgba(149,112,255,.3);background:rgba(149,112,255,.06);color:#c9b6ff}
+.run-empty{padding:34px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:11px}
+.run-foot{color:var(--muted);font-size:11px;margin-top:14px;line-height:1.8}
+.run-foot b{color:var(--warning);font-weight:500}
 
 @media(max-width:900px){
   .metrics{grid-template-columns:repeat(2,1fr)}
@@ -349,12 +398,13 @@ button{font:inherit;color:inherit;cursor:pointer}
     <button data-view="overview" class="active">总览<small>OVERVIEW</small></button>
     <button data-view="graph">知识元图谱<small>GRAPH</small></button>
     <button data-view="workflow">运行工作流<small>WORKFLOW</small></button>
+    <button data-view="archive">运行记录<small>ARCHIVE</small></button>
     <button data-view="structure">知识结构<small>STRUCTURE</small></button>
     <button data-view="sources">来源登记<small>SOURCES</small></button>
     <button data-view="method">标准与门禁<small>METHOD</small></button>
   </nav>
   <div class="header-tools">
-    <span class="status-badge"><span class="dot"></span>46 KU · 56 REL</span>
+    <span class="status-badge"><span class="dot"></span><span id="headerStat">— KU · — REL</span></span>
     <label class="header-search"><span style="color:var(--muted)">⌕</span><input id="headerSearch" placeholder="检索知识元…"><kbd>/</kbd></label>
   </div>
 </header>
@@ -401,10 +451,10 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="sec-title"><h2>有效性说明</h2><small>VALIDITY & LIMITS</small></div>
       <div class="panel">
         <ul>
-          <li><b style="color:var(--ice)">证据状态</b>：全部 46 个知识元均有可回访来源定位，判为 <span class="pill ev">source_backed</span>；单源一律封顶，不越级为独立核实。</li>
+          <li><b style="color:var(--ice)">证据状态</b>：全部 <span id="ovEvCount">46</span> 个知识元均有可回访来源定位，判为 <span class="pill ev">source_backed</span>；单源一律封顶，不越级为独立核实。</li>
           <li><b style="color:var(--ice)">置信度</b>按独立性与一致性判定，不按来源数量机械推导：<span class="pill cf-high">high 8</span> <span class="pill cf-medium">medium 28</span> <span class="pill cf-low">low 10</span>。</li>
           <li><b style="color:var(--ice)">OCR 局限</b>：4 篇扫描件为页面渲染转写，个别字词可能有误差；引文用于定位与核对，正式引用请以原 PDF 为准。</li>
-          <li><b style="color:var(--ice)">关系边界</b>：56 条关系均为文献明示或强语义支持，禁用泛关联谓词；改内容或来源即需重新判读。</li>
+          <li><b style="color:var(--ice)">关系边界</b>：<span id="ovRelText">56</span> 条关系均为文献明示或强语义支持，禁用泛关联谓词；改内容或来源即需重新判读。</li>
           <li><b style="color:var(--ice)">结构涌现</b>：9 Topic → 5 Theme → 3 Dimension → 3 Domain 由知识元语义发现，非预设树状分类；一个 KU 可属多个 Topic。</li>
         </ul>
       </div>
@@ -475,6 +525,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <button id="wfReset" title="回到 IDLE">⟲ 复位</button>
         <button id="wfStepBtn" title="单步推进">单步 →</button>
         <span class="wf-step-label" id="wfStepLabel"></span>
+        <span class="wf-replay-badge" id="wfReplayBadge"></span>
         <span class="wf-zoom">
           <button id="wfZoomOut" title="缩小（也可滚轮）">−</button>
           <span class="wf-zoom-label" id="wfZoomLabel">100%</span>
@@ -498,11 +549,44 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
   </section>
 
+  <!-- ============ RUN ARCHIVE ============ -->
+  <section class="view" id="view-archive"><div class="wrap">
+    <div class="run-head">
+      <div>
+        <div class="run-eyebrow">03 / DEMO RUN ARCHIVE</div>
+        <h2>演示<span>运行记录</span></h2>
+        <div class="run-sub">RUN ARCHIVE / <span id="runTotalLabel">—</span> LOCAL DEMO CASES</div>
+      </div>
+      <div class="run-tools">
+        <input class="run-input" id="runSearch" placeholder="搜索运行 ID 或工作流…" aria-label="搜索运行记录">
+        <select class="run-select" id="runStatus" aria-label="按状态筛选">
+          <option value="">全部状态</option>
+          <option value="done">案例完成</option>
+          <option value="pending">等待审核</option>
+        </select>
+      </div>
+    </div>
+    <div class="run-stats">
+      <div class="run-stat"><span>预设演示案例 / TOTAL</span><b class="c" id="runStatTotal">00</b></div>
+      <div class="run-stat"><span>执行完成 / COMPLETED</span><b class="d" id="runStatDone">00</b></div>
+      <div class="run-stat"><span>等待审核 / PENDING</span><b class="p" id="runStatPending">00</b></div>
+    </div>
+    <div class="run-table-wrap">
+      <table class="run-table">
+        <colgroup><col style="width:13%"><col style="width:16%"><col style="width:15%"><col style="width:13%"><col style="width:16%"><col style="width:16%"><col style="width:11%"></colgroup>
+        <thead><tr><th>运行编号 / RUN ID</th><th>工作流</th><th>模拟时间</th><th>状态</th><th>最后阶段</th><th>审核情况</th><th style="text-align:right">操作</th></tr></thead>
+        <tbody id="runBody"></tbody>
+      </table>
+      <div class="run-empty" id="runEmpty" style="display:none">无匹配记录</div>
+    </div>
+    <p class="run-foot">这些记录由本地预设事件构成，<b>不代表真实服务器历史</b>。各条运行相互独立；「回放完成」仅表示状态机推演结束，不意味着对应审核已通过。回放会把工作流视图推进到该记录标注的阶段，字段值来自当前知识库统计。</p>
+  </div></section>
+
   <!-- ============ STRUCTURE ============ -->
   <section class="view" id="view-structure"><div class="wrap">
     <div class="sec-title"><h2>知识结构</h2><small>KU → TOPIC → THEME → DIMENSION → DOMAIN</small></div>
     <div class="chain">
-      <span class="lvl"><b>KU</b> 46</span><span class="arw">→</span>
+      <span class="lvl"><b>KU</b> <span id="stKu">46</span></span><span class="arw">→</span>
       <span class="lvl"><b>TOPIC</b> 9</span><span class="arw">→</span>
       <span class="lvl"><b>THEME</b> 5</span><span class="arw">→</span>
       <span class="lvl"><b>DIMENSION</b> 3</span><span class="arw">→</span>
@@ -584,13 +668,14 @@ const typeZh = t => (TYPE[t]&&TYPE[t].zh)||t;
 const nf = new Intl.NumberFormat('zh-CN');
 
 /* ---------- Nav ---------- */
-const views=['overview','graph','structure','sources','method','workflow'];
+const views=['overview','graph','structure','sources','method','workflow','archive'];
 function switchView(v){
   document.querySelectorAll('.main-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   views.forEach(x=>document.getElementById('view-'+x).classList.toggle('active',x===v));
   if(v==='graph') setTimeout(()=>{graphResize();if(sim)sim.alpha(0.35).restart();},60);
   if(v==='workflow') wfActivate(); else wfDeactivate();
   if(v==='structure') renderStructure();
+  if(v==='archive') renderRuns();
 }
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)switchView(b.dataset.view);});
 
@@ -600,6 +685,10 @@ function fillOverview(){
   document.getElementById('ovNode').textContent=STATS.total_nodes;
   document.getElementById('ovRel').textContent=STATS.total_links;
   document.getElementById('ovYear').textContent=STATS.year_min+'–'+STATS.year_max;
+  document.getElementById('headerStat').textContent=STATS.total_nodes+' KU · '+STATS.total_links+' REL';
+  document.getElementById('ovEvCount').textContent=STATS.total_nodes;
+  document.getElementById('ovRelText').textContent=STATS.total_links;
+  document.getElementById('stKu').textContent=STATS.total_nodes;
 
   const m=[
     ['知识元',STATS.total_nodes,'#35d9ff','可追溯的知识卡'],
@@ -725,10 +814,10 @@ function render(){
   activeId=null;
 
   sim.nodes(rn)
-    .force('link',d3.forceLink(visLinks).id(d=>d.id).distance(74).strength(0.22))
-    .force('charge',d3.forceManyBody().strength(rn.length>60?-110:-150))
+    .force('link',d3.forceLink(visLinks).id(d=>d.id).distance(rn.length>60?84:74).strength(0.2))
+    .force('charge',d3.forceManyBody().strength(rn.length>60?-155:-150))
     .force('center',d3.forceCenter(width/2,height/2).strength(0.04))
-    .force('collide',d3.forceCollide().radius(n=>radius(n)+10))
+    .force('collide',d3.forceCollide().radius(n=>radius(n)+(rn.length>60?12:10)))
     .force('x',d3.forceX(n=>(TYPE[n.type]?.pos?.[0]??.5)*width).strength(0.045))
     .force('y',d3.forceY(n=>(TYPE[n.type]?.pos?.[1]??.5)*height).strength(0.045))
     .on('tick',()=>{
@@ -974,9 +1063,9 @@ function wfBuild(){
   wfInner.querySelectorAll('.wf-bus-row').forEach(el=>el.addEventListener('mouseenter',()=>wfHover('b'+el.dataset.bus)));
   wfInner.querySelectorAll('.wf-bus-row').forEach(el=>el.addEventListener('mouseleave',()=>wfHover(null)));
   wfInner.querySelectorAll('[data-jump]').forEach(el=>el.addEventListener('click',()=>{wfStop();wfStep=+el.dataset.jump;wfUpdate();}));
-  document.getElementById('wfPlay').addEventListener('click',wfTogglePlay);
-  document.getElementById('wfReset').addEventListener('click',()=>{wfStop();wfStep=0;wfSelect(null);wfUpdate();});
-  document.getElementById('wfStepBtn').addEventListener('click',()=>{wfStop();if(wfStep<5)wfStep++;wfUpdate();});
+  document.getElementById('wfPlay').addEventListener('click',()=>{stopRunReplay();wfTogglePlay();});
+  document.getElementById('wfReset').addEventListener('click',()=>{stopRunReplay();wfStop();wfStep=0;wfSelect(null);wfUpdate();});
+  document.getElementById('wfStepBtn').addEventListener('click',()=>{stopRunReplay();wfStop();if(wfStep<5)wfStep++;wfUpdate();});
   document.getElementById('wfClose').addEventListener('click',()=>wfSelect(null));
   window.addEventListener('resize',()=>{if(wfActive)setTimeout(wfDraw,80);});
   wfInitView();
@@ -1187,11 +1276,93 @@ function wfStartDots(){
 function wfActivate(){wfBuild();wfActive=true;requestAnimationFrame(()=>{wfDraw();wfUpdate();});}
 function wfDeactivate(){wfActive=false;wfStop();}
 
+/* ---------- Run archive（演示运行记录，非真实服务器历史） ---------- */
+const RUNS=[
+ {id:'KD-A',tag:'LOCAL DEMO',flow:'标准蒸馏',flowEn:'STANDARD',time:'T+00.00 – 12.60',status:'done',stage:'证据登记',review:'无需审核',step:2,docs:24,kus:85,links:125,
+  note:'以 24 篇文献为输入，完成建卡、证据定位与关系门禁的基准流程；字段值取自当前知识库统计。',nodes:['t-swissstyle','t-grid','p-brockmann'],sources:['S02','S15']},
+ {id:'KD-B',tag:'LOCAL DEMO',flow:'审核分支',flowEn:'REVIEW',time:'T+12.60 – 24.00',status:'pending',stage:'人工复核',review:'队列 1 / 待确认',step:4,docs:24,kus:85,links:125,
+  note:'扫描件 OCR 引文进入人工复核队列，等待逐字校订；状态为等待审核，不代表已完成。',nodes:['p-ruder','p-matter'],sources:['S05','S06']},
+ {id:'KD-C',tag:'LOCAL DEMO',flow:'二轮挖掘',flowEn:'EXPANSION',time:'T+24.00 – 38.40',status:'done',stage:'关系门禁',review:'无需审核',step:5,docs:24,kus:85,links:125,
+  note:'第二轮从原文证据扩充知识元 46 → 85、关系 56 → 125，机械门禁校验通过（0 错误）。',nodes:['p-gropius','t-vi','c-japan-modern'],sources:['S20','S23']},
+ {id:'KD-D',tag:'LOCAL DEMO',flow:'在地性专题',flowEn:'LOCALIZATION',time:'T+38.40 – 52.80',status:'pending',stage:'语义判读',review:'人工节点 / 待确认',step:3,docs:24,kus:85,links:125,
+  note:'围绕「融民族性」与中国当代编排的在地重构进行专题判读，单源证据保持 source_backed。',nodes:['c-ethnicity','c-china-contemporary','t-layout'],sources:['S02','S08']},
+ {id:'KD-E',tag:'LOCAL DEMO',flow:'图谱回放',flowEn:'GRAPH',time:'T+52.80 – 64.20',status:'done',stage:'结果归档',review:'无需审核',step:5,docs:24,kus:85,links:125,
+  note:'将 85 个知识元与 125 条关系写入图谱数据，按年份回放知识元的涌现过程。',nodes:['t-intlstyle','c-modernism','e-moma1932'],sources:['S01','S03']},
+ {id:'KD-F',tag:'LOCAL DEMO',flow:'工作流推演',flowEn:'STATE MACHINE',time:'T+64.20 – 76.80',status:'pending',stage:'审核介入',review:'队列 2 / 待确认',step:4,docs:24,kus:85,links:125,
+  note:'以知识库真实统计驱动状态卡字段，回放 5 阶段状态机；审核分支仍待确认。',nodes:['t-systemdesign','t-homogenization'],sources:['S03','S08']},
+];
+let runTimer=null;
+function stopRunReplay(){
+  if(runTimer){clearInterval(runTimer);runTimer=null;}
+  const b=document.getElementById('wfReplayBadge');
+  if(b){b.classList.remove('on');b.textContent='';}
+}
+function replayRun(i){
+  const r=RUNS[i];if(!r)return;
+  stopRunReplay();switchView('workflow');
+  wfStop();wfStep=0;wfSelect(null);wfUpdate();
+  const b=document.getElementById('wfReplayBadge');
+  b.textContent='回放 '+r.id+' · '+r.flow;b.classList.add('on');
+  runTimer=setInterval(()=>{
+    if(wfStep>=r.step){stopRunReplay();return;}
+    wfStep++;wfUpdate();
+  },520);
+}
+function renderRuns(){
+  const q=(document.getElementById('runSearch').value||'').trim().toLowerCase();
+  const f=document.getElementById('runStatus').value;
+  const list=RUNS.map((r,i)=>({r,i})).filter(({r})=>
+    (!f||r.status===f) && (!q||(r.id+' '+r.flow+' '+r.flowEn).toLowerCase().includes(q)));
+  document.getElementById('runTotalLabel').textContent=RUNS.length;
+  document.getElementById('runStatTotal').textContent=String(RUNS.length).padStart(2,'0');
+  document.getElementById('runStatDone').textContent=String(RUNS.filter(r=>r.status==='done').length).padStart(2,'0');
+  document.getElementById('runStatPending').textContent=String(RUNS.filter(r=>r.status==='pending').length).padStart(2,'0');
+  document.getElementById('runEmpty').style.display=list.length?'none':'block';
+  document.getElementById('runBody').innerHTML=list.map(({r,i})=>`\
+    <tr class="main" data-run="${i}">
+      <td><span class="run-id">${esc(r.id)}<small>${r.tag}</small></span></td>
+      <td><span class="run-flow">${esc(r.flow)}<small>${esc(r.flowEn)}</small></span></td>
+      <td class="run-time">${esc(r.time)}</td>
+      <td><span class="run-badge ${r.status}">${r.status==='done'?'案例完成':'等待审核'}</span></td>
+      <td>${esc(r.stage)}</td><td>${esc(r.review)}</td>
+      <td style="text-align:right"><button class="run-btn" data-replay="${i}">▷ 回放</button></td>
+    </tr>
+    <tr class="run-detail" data-detail="${i}" style="display:none"><td colspan="7">
+      <div class="run-detail-grid">
+        <div><span>来源文献 / DOCS</span><b>${r.docs}</b></div>
+        <div><span>知识元 / KUS</span><b>${r.kus}</b></div>
+        <div><span>关系 / RELS</span><b>${r.links}</b></div>
+        <div><span>终止阶段 / STAGE</span><b>${esc(r.stage)}</b></div>
+      </div>
+      <p class="run-note">${esc(r.note)}</p>
+      <div class="run-chips">
+        ${r.nodes.map(id=>{const n=NODE_BY_ID[id];return n?`<button class="run-chip" data-ku="${id}">${esc(n.title)} ↗</button>`:'';}).join('')}
+        ${r.sources.map(id=>{const s=SRC_BY_ID[id];return s?`<button class="run-chip src" data-src="${id}">${esc(s.short||s.file)} ↗</button>`:'';}).join('')}
+      </div>
+    </td></tr>`).join('');
+  document.querySelectorAll('#runBody .main').forEach(tr=>tr.addEventListener('click',()=>{
+    const d=document.querySelector(`#runBody .run-detail[data-detail="${tr.dataset.run}"]`);
+    if(d)d.style.display=d.style.display==='none'?'table-row':'none';
+  }));
+  document.querySelectorAll('#runBody [data-replay]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();replayRun(+b.dataset.replay);}));
+  document.querySelectorAll('#runBody .run-chip[data-ku]').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation();switchView('graph');setTimeout(()=>selectNode(b.dataset.ku),160);
+  }));
+  document.querySelectorAll('#runBody .run-chip[data-src]').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation();switchView('sources');
+    const row=[...document.querySelectorAll('#srcBody tr')].find(r=>r.querySelector('.sid')?.textContent.startsWith(b.dataset.src));
+    if(row){row.style.background='rgba(149,112,255,.16)';row.scrollIntoView({block:'center'});setTimeout(()=>row.style.background='',2200);}
+  }));
+}
+document.getElementById('runSearch').addEventListener('input',renderRuns);
+document.getElementById('runStatus').addEventListener('change',renderRuns);
+
 /* ---------- Boot ---------- */
 fillOverview();
 fillSources();
 initGraph();
 wfBuild();
+renderRuns();
 })();
 </script>
 </body>
