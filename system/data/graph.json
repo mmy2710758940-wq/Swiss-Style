@@ -4,8 +4,9 @@
   "subtitle": "国际主义 / 瑞士平面设计风格研究知识元",
   "source": "GitHub 仓库 mmy2710758940-wq/Swiss-Style 中 24 篇文献的 Markdown 转写",
   "method": "Agent 语义提炼（分类→准入→建卡→证据→判读→状态→关系）；脚本机械派生（索引/图谱/统计）。遵循《知识蒸馏系统搭建手册》八条原则。",
-  "built": "2026-12-03",
-  "note": "evidence_status 为证据派生状态；单源封顶 source_backed。引文后 [Snn，Lyyy] 表示来源文献编号与 Markdown 行号，可回溯原文。confidence 依独立性与一致性判定，不按来源数量机械推导。"
+  "built": "2026-12-04",
+  "note": "evidence_status 为证据派生状态；单源封顶 source_backed。引文后 [Snn，Lyyy] 表示来源文献编号与 Markdown 行号，可回溯原文。confidence 依独立性与一致性判定，不按来源数量机械推导。",
+  "expansion": "第二轮挖掘：新增 38 个知识元与 60+ 条关系；修正来源 S23 的重复登记（实为《品牌视觉识别设计美学研究》）。每条仍附 [Snn，Lyyy] 原文定位。"
  },
  "typeMeta": {
   "person": {
@@ -208,8 +209,8 @@
   },
   {
    "id": "S23",
-   "file": "国际主义风格在当下包装设计中的系统重构",
-   "short": "（同 S19，包装重构）",
+   "file": "品牌视觉识别设计美学研究-刘绍勇",
+   "short": "刘绍勇·品牌视觉识别",
    "independence": "scholarly_independent"
   },
   {
@@ -1088,6 +1089,751 @@
    "src": "S08",
    "evidence": "source_backed",
    "confidence": "medium"
+  },
+  {
+   "id": "p-gropius",
+   "title": "瓦尔特·格罗皮乌斯",
+   "name_en": "Walter Gropius",
+   "type": "person",
+   "sub_type": "founder",
+   "role": "subject",
+   "year": 1883,
+   "tags": [
+    "包豪斯",
+    "工艺",
+    "技术",
+    "艺术"
+   ],
+   "desc": "包豪斯创始人，主张工艺、技术与艺术的和谐统一，并由表现主义转向理性主义，为国际主义设计教育奠定基础。",
+   "quote": "瓦尔特·格罗皮乌斯（Walter Gropius，1883-1969）在德国魏玛成立了包豪斯设计学校。主张工艺、技术和艺术的和谐统一是格罗皮乌斯长期的理想……转向理性主义。[S23，L4114]",
+   "src": "S23",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "p-moholy",
+   "title": "拉兹洛·莫霍利-纳吉",
+   "name_en": "László Moholy-Nagy",
+   "type": "person",
+   "sub_type": "educator",
+   "role": "subject",
+   "year": 1895,
+   "tags": [
+    "包豪斯",
+    "新包豪斯",
+    "摄影",
+    "理性"
+   ],
+   "desc": "接替伊顿在包豪斯任教，主张区分美术与设计，把个人艺术表现转向理性、科学的新材料与新技术掌握；后在芝加哥创办新包豪斯。",
+   "quote": "他不提倡单纯的艺术，主张明确的区分美术和设计，把个人的艺术表现转到比较理性的、科学的、对新技术和新媒介的了解和掌握上来。[S23，L4152]",
+   "src": "S23",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "p-rand",
+   "title": "保罗·兰德",
+   "name_en": "Paul Rand",
+   "type": "person",
+   "sub_type": "designer",
+   "role": "subject",
+   "year": 1899,
+   "tags": [
+    "美国",
+    "IBM",
+    "品牌",
+    "标志"
+   ],
+   "desc": "美国著名平面设计家，为 IBM 与西屋电气做品牌设计，强调标志须采用通用、可长期认同的基本形式，是视觉识别系统成熟期的代表。",
+   "quote": "美国著名平面设计家保罗·兰德（Paul Rand）在为 IBM 公司和西屋电气公司（Westing House）做品牌设计时……必须选用通用的、能获得广泛认同的，具有长久存在特点的基本形式。[S23，L12346]",
+   "src": "S23",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "p-bass",
+   "title": "索尔·巴斯",
+   "name_en": "Saul Bass",
+   "type": "person",
+   "sub_type": "designer",
+   "role": "subject",
+   "year": 1921,
+   "tags": [
+    "美国",
+    "好莱坞",
+    "电影海报",
+    "抽象"
+   ],
+   "desc": "把纽约平面设计风格带到洛杉矶的关键人物，以电影片头与海报中从具象图形抽象出简明象征性著称。",
+   "quote": "绍尔·巴斯（Saul Bass，1921-1996），是把纽约平面设计风格传到洛杉矶的最主要人物……由具象图形中抽象出简单、明确的象征性是巴斯的设计特点。[S23，L4852]",
+   "src": "S23",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "p-loewy",
+   "title": "雷蒙德·罗维",
+   "name_en": "Raymond Loewy",
+   "type": "person",
+   "sub_type": "designer",
+   "role": "subject",
+   "year": 1889,
+   "tags": [
+    "美国",
+    "工业设计",
+    "企业形象"
+   ],
+   "desc": "以工业设计著称，同时为大企业设计企业形象，被视为美国最重要的企业形象设计师之一。",
+   "quote": "被誉为是美国20世纪著名设计师的雷蒙德·罗维（Raymond Loewy，1889-1988），他虽以工业设计师著名，但也为一些大企业设计了企业形象。[S23，L6008]",
+   "src": "S23",
+   "evidence": "source_backed",
+   "confidence": "medium"
+  },
+  {
+   "id": "p-yanagi",
+   "title": "柳宗悦",
+   "name_en": "Soetsu Yanagi",
+   "type": "person",
+   "sub_type": "theorist",
+   "role": "subject",
+   "year": 1889,
+   "tags": [
+    "日本",
+    "民艺",
+    "造物"
+   ],
+   "desc": "日本民艺理论家、美学家，以「民艺」概括日本传统造物，为反思国际主义单一化提供东方工艺视角。",
+   "quote": "在日本，柳宗悦（1889—1961），日本著名民艺理论家、美学家，先生曾用“民艺”一词来概括包括日本的造物。[S20，L7]",
+   "src": "S20",
+   "evidence": "source_backed",
+   "confidence": "medium"
+  },
+  {
+   "id": "p-tanaka",
+   "title": "田中一光",
+   "name_en": "Ikko Tanaka",
+   "type": "person",
+   "sub_type": "designer",
+   "role": "subject",
+   "year": 1913,
+   "tags": [
+    "日本",
+    "海报",
+    "民族性"
+   ],
+   "desc": "日本早期设计先锋，作品被视为现代感与民族特色结合的杰出代表，参与日本现代设计与国际主义的对话。",
+   "quote": "日本早期设计先锋，如龟仓雄策、田中一光的作品都是现代感与民族特色结合的杰出代表。[S02，L38]",
+   "src": "S02",
+   "evidence": "source_backed",
+   "confidence": "medium"
+  },
+  {
+   "id": "p-matter",
+   "title": "赫伯特·马特",
+   "name_en": "Herbert Matter",
+   "type": "person",
+   "sub_type": "designer",
+   "role": "subject",
+   "year": 1907,
+   "tags": [
+    "瑞士",
+    "海报",
+    "摄影",
+    "移民"
+   ],
+   "desc": "二战前夕瑞士杰出海报设计师，1936 年定居纽约后成为推广瑞士国际风格的重要移民设计师，擅长拼贴与蒙太奇技法。",
+   "quote": "赫伯特·马特（Herbert Matter）是第二次世界大战前夕瑞士杰出的海报设计师之一。1936年定居纽约后，他亦成为推广瑞士国际风格的重要移民设计师……尝试了拼贴和蒙太奇技法。[S15，L3816]",
+   "src": "S15",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "i-newbauhaus",
+   "title": "芝加哥新包豪斯",
+   "name_en": "New Bauhaus",
+   "type": "institution",
+   "sub_type": "school",
+   "role": "subject",
+   "year": 1937,
+   "tags": [
+    "美国",
+    "设计教育",
+    "迁移"
+   ],
+   "desc": "莫霍利-纳吉 1937 年在芝加哥开设的新包豪斯，是包豪斯教育理想跨大西洋迁移的重要节点。",
+   "quote": "1937年，他在芝加哥开设新包豪斯。1947年，他在芝加哥出版了《创造中的视觉》一书。[S15，L3598]",
+   "src": "S15",
+   "evidence": "source_backed",
+   "confidence": "medium"
+  },
+  {
+   "id": "i-ibm",
+   "title": "IBM",
+   "name_en": "IBM",
+   "type": "institution",
+   "sub_type": "company",
+   "role": "subject",
+   "year": 1911,
+   "tags": [
+    "美国",
+    "企业",
+    "视觉识别"
+   ],
+   "desc": "视觉识别系统「先行者」之一，1960 年由诺伊斯推广企业形象，成为系统化品牌设计的经典案例。",
+   "quote": "从德国电器工业公司（AEG）到英国的伦敦地铁公司……再到1960年的IBM。[S23，L5522]",
+   "src": "S23",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "i-braun",
+   "title": "博朗公司",
+   "name_en": "Braun",
+   "type": "institution",
+   "sub_type": "company",
+   "role": "subject",
+   "year": 1921,
+   "tags": [
+    "德国",
+    "产品",
+    "系统设计"
+   ],
+   "desc": "与乌尔姆设计学院共同发展出完整的系统设计体系，形成西德新理性主义设计，使国际主义风格在产品领域完善。",
+   "quote": "乌尔姆设计学院和德国家用电器公司博朗公司，在设计上和设计理论上发展出一套完整的系统设计体系来，形成西德新理性主义设计。[S03，L47]",
+   "src": "S03",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "i-sony",
+   "title": "索尼",
+   "name_en": "Sony",
+   "type": "institution",
+   "sub_type": "company",
+   "role": "subject",
+   "year": 1946,
+   "tags": [
+    "日本",
+    "企业",
+    "设计部门"
+   ],
+   "desc": "战后日本依靠设计振兴民族企业的典型，设立企业内部设计部门，设计师与工程人员协作完成开发与量产。",
+   "quote": "索尼和松下都是当时通过设计走出民族企业振兴之路的典型……当时的索尼与松下各自都有这样的设计部门。[S20，L13]",
+   "src": "S20",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "t-vi",
+   "title": "视觉识别设计系统",
+   "name_en": "Visual Identity System",
+   "type": "term",
+   "sub_type": "method",
+   "role": "subject",
+   "year": 1950,
+   "tags": [
+    "品牌",
+    "系统",
+    "标准化"
+   ],
+   "desc": "以统一标志与延展应用构建长期品牌资产的设计系统，追求能长期保持市场生命力的通用基本形式。",
+   "quote": "视觉识别设计就是追求能创造连续的相乘所累积储存信息的耐久性效果，视觉识别设计系统的开发设计可能持续采用10年、20年。[S23，L12340]",
+   "src": "S23",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "t-infoviz",
+   "title": "信息可视化海报",
+   "name_en": "Information Visualization Poster",
+   "type": "term",
+   "sub_type": "genre",
+   "role": "subject",
+   "year": 1990,
+   "tags": [
+    "信息",
+    "字体",
+    "传播"
+   ],
+   "desc": "以信息传播效率为前提选择字体与编排的海报类型，强调可读性与审美性的平衡，而非一律采用无衬线字体。",
+   "quote": "一味地选择无衬线字体并不可取，在信息可视化海报中，字体风格的选择与应用需要看它是否满足了信息传播功能的需求。[S17，L351]",
+   "src": "S17",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "t-layout",
+   "title": "编排设计",
+   "name_en": "Layout Design",
+   "type": "term",
+   "sub_type": "practice",
+   "role": "subject",
+   "year": 2020,
+   "tags": [
+    "中文",
+    "无衬线",
+    "中西文"
+   ],
+   "desc": "在海报、书籍、包装中采用纯中文或中西文组合、以无衬线字体为主的当代视觉实践，处于国际主义学术视野与中国经验的平衡中。",
+   "quote": "在中国平面编排设计领域，涌现出一种源自国际主义却在中文语境中流转求变的视觉新面貌……以无衬线字体编排为主要呈现方式。[S02，L21]",
+   "src": "S02",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "t-systemdesign",
+   "title": "系统化设计",
+   "name_en": "System Design",
+   "type": "concept",
+   "sub_type": "principle",
+   "role": "subject",
+   "year": 1950,
+   "tags": [
+    "理性",
+    "功能",
+    "体系"
+   ],
+   "desc": "将功能、形式与生产组织为统一体系的设计方法，覆盖建筑、产品与平面，追求可复制的秩序。",
+   "quote": "总体特征表现为形式简单、反装饰性、强调功能、高度理性化和系统化，追求统一性、标准化与国际化的传达效果。[S03，L21]",
+   "src": "S03",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "t-standardization",
+   "title": "统一性与标准化",
+   "name_en": "Standardization",
+   "type": "concept",
+   "sub_type": "principle",
+   "role": "subject",
+   "year": 1950,
+   "tags": [
+    "规范",
+    "传播",
+    "通用"
+   ],
+   "desc": "以标准化视觉语言获得跨地域、跨媒介的一致传达，是国际主义得以「国际」的技术前提。",
+   "quote": "追求统一性、标准化与国际化的传达效果，在建筑设计、产品设计和平面设计等各个领域都形成了相应的面貌。[S03，L21]",
+   "src": "S03",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "t-rationalism",
+   "title": "高度理性化",
+   "name_en": "Rationalization",
+   "type": "concept",
+   "sub_type": "principle",
+   "role": "subject",
+   "year": 1950,
+   "tags": [
+    "秩序",
+    "数学",
+    "科学"
+   ],
+   "desc": "以数学与逻辑组织视觉元素，把科学方法引入社会生活和心理生活，展现事物内在结构。",
+   "quote": "其是包豪斯学派“艺术与技术统一”、荷兰风格流派的几何抽象秩序、俄国构成主义的建构逻辑与社会理想……深度融合的产物。[S19，L13]",
+   "src": "S19",
+   "evidence": "source_backed",
+   "confidence": "medium"
+  },
+  {
+   "id": "t-formfunction",
+   "title": "形式追随功能",
+   "name_en": "Form follows function",
+   "type": "concept",
+   "sub_type": "principle",
+   "role": "subject",
+   "year": 1950,
+   "tags": [
+    "功能",
+    "符号"
+   ],
+   "desc": "形式由功能推导而来的设计信条；瑞士联邦铁路时钟秒针的停跳补偿被视为其典型，并转化为视觉象征。",
+   "quote": "车站时钟上秒针的停跳不仅是“形式追随功能”的典型，更是一个强烈的视觉象征。[S15，L9488]",
+   "src": "S15",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "t-machineaesth",
+   "title": "机器美学",
+   "name_en": "Machine aesthetics",
+   "type": "concept",
+   "sub_type": "principle",
+   "role": "subject",
+   "year": 1920,
+   "tags": [
+    "包豪斯",
+    "技术",
+    "教育"
+   ],
+   "desc": "格罗皮乌斯强调的机器美学，与伊顿的经验主义、表现主义方法形成包豪斯教育目标上的分歧。",
+   "quote": "伊顿的经验主义和表现主义创作方法与格罗皮乌斯日益强调的机器美学作为包豪斯教育核心目标之间的分歧愈发明显。[S15，L2886]",
+   "src": "S15",
+   "evidence": "source_backed",
+   "confidence": "medium"
+  },
+  {
+   "id": "t-arttech",
+   "title": "艺术与技术统一",
+   "name_en": "Unity of art and technology",
+   "type": "concept",
+   "sub_type": "principle",
+   "role": "subject",
+   "year": 1919,
+   "tags": [
+    "包豪斯",
+    "教育",
+    "工艺"
+   ],
+   "desc": "包豪斯的核心教育理想：艺术与技术作为统一体，配合功能性与极简的现代审美观。",
+   "quote": "包豪斯学派“艺术与技术统一”……是国际主义风格深度融合的产物。[S19，L13]",
+   "src": "S19",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "t-negspace",
+   "title": "留白与负空间",
+   "name_en": "Negative space",
+   "type": "concept",
+   "sub_type": "principle",
+   "role": "subject",
+   "year": 1950,
+   "tags": [
+    "网格",
+    "不对称",
+    "极简"
+   ],
+   "desc": "在不对称网格组织中强调空白网格，追求正负元素之间的不对称平衡与视觉统一。",
+   "quote": "这种不对称性，更为强调留白的作用，即空白网格……国际主义风格设计追求正负元素之间的不对称平衡。[S16，L272]",
+   "src": "S16",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "t-photomontage",
+   "title": "摄影蒙太奇",
+   "name_en": "Photomontage",
+   "type": "concept",
+   "sub_type": "technique",
+   "role": "subject",
+   "year": 1920,
+   "tags": [
+    "拼贴",
+    "达达",
+    "媒介"
+   ],
+   "desc": "拼贴与摄影蒙太奇技法，被包豪斯及后来的反叛性平面设计吸收，成为对纯粹理性的补充。",
+   "quote": "他早年曾在日内瓦和巴黎接受绘画训练，并尝试了拼贴和蒙太奇技法。[S15，L3820]",
+   "src": "S15",
+   "evidence": "source_backed",
+   "confidence": "medium"
+  },
+  {
+   "id": "t-homogenization",
+   "title": "品牌表达趋同",
+   "name_en": "Homogenization",
+   "type": "concept",
+   "sub_type": "critique",
+   "role": "subject",
+   "year": 2021,
+   "tags": [
+    "全球化",
+    "批判",
+    "多样性"
+   ],
+   "desc": "国际品牌普遍采用瑞士国际主义风格而呈现趋同调性，引发「融民族性」以打破单一性的回应。",
+   "quote": "当下国际品牌的表达风格多采用瑞士国际主义风格而呈现出趋同的品牌调性……打破了品牌表达的单一性特征。[S08，L181]",
+   "src": "S08",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "t-humanism",
+   "title": "人文气质",
+   "name_en": "Humanist quality",
+   "type": "concept",
+   "sub_type": "critique",
+   "role": "subject",
+   "year": 1958,
+   "tags": [
+    "字体",
+    "Univers",
+    "简约"
+   ],
+   "desc": "Univers 字体瘦长优雅、富有人文气质，体现瑞士国际主义平面设计的简约精神，是对「冷漠」刻板印象的修正。",
+   "quote": "这种字体的字形瘦长、优雅而精致，显得文质彬彬，更有现代主义特征和人文气质，充分体现出瑞士国际主义平面设计的简约精神。[S05，L36]",
+   "src": "S05",
+   "evidence": "source_backed",
+   "confidence": "medium"
+  },
+  {
+   "id": "t-symmetry",
+   "title": "对称版面与几何偏好",
+   "name_en": "Symmetric layout",
+   "type": "concept",
+   "sub_type": "practice",
+   "role": "subject",
+   "year": 1984,
+   "tags": [
+    "日本",
+    "几何",
+    "网格"
+   ],
+   "desc": "日本战后平面设计偏好纵横线条与简单几何，相对欧洲非对称方式更喜欢对称版面，形成差异化流变。",
+   "quote": "日本传统文化中有对于纵横线条和简单几何图形的喜爱……但相对欧洲非对称的方式，日本设计中更喜欢对称的版面布局。[S04，L54]",
+   "src": "S04",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "w-univers",
+   "title": "Univers 字体",
+   "name_en": "Univers",
+   "type": "work",
+   "sub_type": "typeface",
+   "role": "subject",
+   "year": 1957,
+   "tags": [
+    "字体",
+    "瑞士",
+    "人文"
+   ],
+   "desc": "鲁德在《报纸》等作品中使用的无衬线字体，字形瘦长优雅，被视作瑞士简约精神与人文气质的载体。",
+   "quote": "“dieZeitung”……都是采用的“Univers”字体，这种字体的字形瘦长、优雅而精致。[S05，L36]",
+   "src": "S05",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "w-sbb-clock",
+   "title": "瑞士联邦铁路车站时钟",
+   "name_en": "SBB station clock",
+   "type": "work",
+   "sub_type": "object",
+   "role": "subject",
+   "year": 1950,
+   "tags": [
+    "符号",
+    "功能",
+    "铁路"
+   ],
+   "desc": "因秒针周期性误差形成红色圆点停跳的视觉补偿，成为瑞士联邦铁路的象征之一。",
+   "quote": "这个由于周期性误差造成的形式补偿结果却成为瑞士联邦铁路的象征之一。[S15，L9482]",
+   "src": "S15",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "w-sk4",
+   "title": "SK 4 收音机与唱片机",
+   "name_en": "SK 4",
+   "type": "work",
+   "sub_type": "product",
+   "role": "subject",
+   "year": 1956,
+   "tags": [
+    "博朗",
+    "产品",
+    "拉姆斯"
+   ],
+   "desc": "迪特·拉姆斯为博朗设计的方盒子式收音唱片组合，透明有机玻璃、白色金属与木质板材结合，体现去装饰的功能形式。",
+   "quote": "1956年设计师迪特·拉姆斯为博朗公司设计了一款名为“SK 4”的收音机和唱片机组合产品，该产品的外观如同一个方盒子。[S01，L35]",
+   "src": "S01",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "w-ulmer-hocker",
+   "title": "乌尔姆凳（Ulmer Hocker）",
+   "name_en": "Ulmer Hocker",
+   "type": "work",
+   "sub_type": "product",
+   "role": "subject",
+   "year": 1954,
+   "tags": [
+    "马克斯·比尔",
+    "几何",
+    "去装饰"
+   ],
+   "desc": "马克斯·比尔设计的三木板拼接板凳，纯几何造型、无任何装饰，尽显木纹本身变化。",
+   "quote": "1954年马克斯·比尔设计了一款名为“Ulmer Hocker”板凳……整个板凳没有任何装饰，尽显木纹本身纹理变化。[S01，L33]",
+   "src": "S01",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "w-muba1964",
+   "title": "1964 巴塞尔工业博览会视觉系统",
+   "name_en": "Muba 1964",
+   "type": "work",
+   "sub_type": "campaign",
+   "role": "subject",
+   "year": 1964,
+   "tags": [
+    "海报",
+    "皮亚蒂",
+    "瑞士"
+   ],
+   "desc": "塞莱斯蒂诺·皮亚蒂为巴塞尔工业博览会设计的宣传册、目录与海报，以鲜艳色彩与抽象图形系列著称。",
+   "quote": "1964年，举办方邀请塞莱斯蒂诺·皮亚蒂为1964年巴塞尔工业博览会……设计的印刷品，包含宣传册、目录和海报。[S15，L9068]",
+   "src": "S15",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "w-coca-japan",
+   "title": "可口可乐日本民族风格海报",
+   "name_en": "Coca-Cola Japan posters",
+   "type": "work",
+   "sub_type": "campaign",
+   "role": "subject",
+   "year": 1964,
+   "tags": [
+    "品牌",
+    "日本",
+    "融民族性"
+   ],
+   "desc": "国际品牌借东京奥运时机推出的日本民族风格系列海报，是「融民族性」策略的典型个案。",
+   "quote": "一系列具有日本民族风格的可口可乐时尚海报设计，并很好地利用了东京奥运的时效性和热点。[S08，L177]",
+   "src": "S08",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "e-munich1972",
+   "title": "1972 慕尼黑奥运会视觉系统",
+   "name_en": "Munich 1972",
+   "type": "event",
+   "sub_type": "event",
+   "role": "subject",
+   "year": 1972,
+   "tags": [
+    "奥运",
+    "通用体",
+    "网格"
+   ],
+   "desc": "采用「通用体」为官方字体，并以网格方法设计竞赛标志与选手统计图表，是国际主义视觉语言的大型应用。",
+   "quote": "1972年慕尼黑奥运会选用“通用体”作为官方字体。[S15，L11306]",
+   "src": "S15",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "e-tokyo1964",
+   "title": "1964 东京奥运会",
+   "name_en": "Tokyo 1964",
+   "type": "event",
+   "sub_type": "event",
+   "role": "subject",
+   "year": 1964,
+   "tags": [
+    "日本",
+    "奥运",
+    "传播"
+   ],
+   "desc": "日本继 1960 世界设计大会后承办的奥运会，推动现代海报设计与民族形象在国际舞台的呈现。",
+   "quote": "之后日本于1964年承办东京奥运会，原弘……[S02，L38]",
+   "src": "S02",
+   "evidence": "source_backed",
+   "confidence": "medium"
+  },
+  {
+   "id": "e-goodform",
+   "title": "“好造型”展览",
+   "name_en": "Die Gute Form",
+   "type": "event",
+   "sub_type": "event",
+   "role": "subject",
+   "year": 1950,
+   "tags": [
+    "瑞士",
+    "贸易",
+    "展览"
+   ],
+   "desc": "瑞士贸易发展部从比尔为该展览设计的元素及霍夫曼、鲁德后续海报中看到平面设计的宣传效力，推动联邦政府支持瑞士海报。",
+   "quote": "瑞士贸易发展部从马克斯·比尔为“好造型”展览所设计的元素……领略到了瑞士平面设计在展会活动宣传方面的显著效果。[S15，L9064]",
+   "src": "S15",
+   "evidence": "source_backed",
+   "confidence": "medium"
+  },
+  {
+   "id": "c-japan-modern",
+   "title": "日本现代设计的双轨模式",
+   "name_en": "Japanese modern design",
+   "type": "culture",
+   "sub_type": "history",
+   "role": "subject",
+   "year": 1950,
+   "tags": [
+    "日本",
+    "企业",
+    "事务所"
+   ],
+   "desc": "战后日本存在独立小型设计事务所与企业内部设计部门两类模式；索尼、松下以设计引导企业振兴，但也被批评陷入代工怪圈。",
+   "quote": "那个时代日本设计的典型特征是，存在两类互不相同的设计运营模式：独立、规模相对较小的设计事务所；在企业内部的，专为企业提供设计服务的设计部门。[S20，L13]",
+   "src": "S20",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "c-china-contemporary",
+   "title": "中国当代平面设计的身份建构",
+   "name_en": "Contemporary Chinese graphic design",
+   "type": "culture",
+   "sub_type": "history",
+   "role": "subject",
+   "year": 2020,
+   "tags": [
+    "中国",
+    "代际",
+    "文化身份"
+   ],
+   "desc": "从吸纳、彷徨到自觉自信，在传统文化再审视中构建文化身份，形成以余秉楠、吕敬人为第一代到 80 后新锐的代际谱系。",
+   "quote": "中国当代平面设计从吸纳、彷徨到如今的自觉、自信，重新审视传统文化，在国际主义平面设计中构建文化身份。[S02，L42]",
+   "src": "S02",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "c-ny-school",
+   "title": "纽约平面设计派",
+   "name_en": "New York School",
+   "type": "culture",
+   "sub_type": "movement",
+   "role": "subject",
+   "year": 1940,
+   "tags": [
+    "美国",
+    "幽默",
+    "改良"
+   ],
+   "desc": "40 年代美国出现的流派，在国际主义网格基础上改良为幽默风趣、适合大众传播的版面形式。",
+   "quote": "40年代“纽约平面设计派”出现，它的设计幽默风趣，极能代表美国人乐天的特点。[S04，L52]",
+   "src": "S04",
+   "evidence": "source_backed",
+   "confidence": "high"
+  },
+  {
+   "id": "c-ulm-style",
+   "title": "乌尔姆样式",
+   "name_en": "Ulm Style",
+   "type": "culture",
+   "sub_type": "movement",
+   "role": "subject",
+   "year": 1953,
+   "tags": [
+    "德国",
+    "数学",
+    "栅格"
+   ],
+   "desc": "战后西德以乌尔姆设计学院为中心的栅格系统范式，认为数学可以在艺术、逻辑与工业之间建立必要联系。",
+   "quote": "战后，在西德建立起的乌尔姆设计学院成为栅格系统的中心地之一，他们认为数学可以在艺术、逻辑与工业之间建立必要的联系。[S04，L46]",
+   "src": "S04",
+   "evidence": "source_backed",
+   "confidence": "high"
   }
  ],
  "links": [
@@ -1426,6 +2172,420 @@
    "target": "t-swissstyle",
    "predicate": "代表",
    "kind": "explicit"
+  },
+  {
+   "source": "p-gropius",
+   "target": "i-bauhaus",
+   "predicate": "创建",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-gropius",
+   "target": "t-machineaesth",
+   "predicate": "倡导",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-gropius",
+   "target": "t-rationalism",
+   "predicate": "转向",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-moholy",
+   "target": "i-bauhaus",
+   "predicate": "任教",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-moholy",
+   "target": "i-newbauhaus",
+   "predicate": "创办",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-moholy",
+   "target": "t-rationalism",
+   "predicate": "主张",
+   "kind": "explicit"
+  },
+  {
+   "source": "i-newbauhaus",
+   "target": "c-modernism",
+   "predicate": "延续",
+   "kind": "explicit"
+  },
+  {
+   "source": "i-newbauhaus",
+   "target": "t-swissstyle",
+   "predicate": "跨大西洋传播",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-rand",
+   "target": "i-ibm",
+   "predicate": "设计顾问",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-rand",
+   "target": "t-vi",
+   "predicate": "代表",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-bass",
+   "target": "t-vi",
+   "predicate": "拓展",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-bass",
+   "target": "c-ny-school",
+   "predicate": "传承",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-loewy",
+   "target": "t-vi",
+   "predicate": "实践",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-matter",
+   "target": "t-swissstyle",
+   "predicate": "推广",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-matter",
+   "target": "t-photomontage",
+   "predicate": "运用",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-matter",
+   "target": "c-modernism",
+   "predicate": "移民传播",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-yanagi",
+   "target": "c-japan-modern",
+   "predicate": "思想源流",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-tanaka",
+   "target": "c-japan-modern",
+   "predicate": "代表",
+   "kind": "explicit"
+  },
+  {
+   "source": "p-tanaka",
+   "target": "c-ethnicity",
+   "predicate": "结合",
+   "kind": "explicit"
+  },
+  {
+   "source": "i-ibm",
+   "target": "t-vi",
+   "predicate": "典型案例",
+   "kind": "explicit"
+  },
+  {
+   "source": "i-braun",
+   "target": "i-ulm",
+   "predicate": "协同",
+   "kind": "explicit"
+  },
+  {
+   "source": "i-braun",
+   "target": "t-systemdesign",
+   "predicate": "实践",
+   "kind": "explicit"
+  },
+  {
+   "source": "i-sony",
+   "target": "c-japan-modern",
+   "predicate": "代表",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-vi",
+   "target": "t-standardization",
+   "predicate": "依赖",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-vi",
+   "target": "t-systemdesign",
+   "predicate": "方法",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-infoviz",
+   "target": "t-sansserif",
+   "predicate": "反思",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-infoviz",
+   "target": "t-layout",
+   "predicate": "应用",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-layout",
+   "target": "c-chinese-context",
+   "predicate": "属于",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-layout",
+   "target": "t-sansserif",
+   "predicate": "采用",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-systemdesign",
+   "target": "t-rationalism",
+   "predicate": "体现",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-systemdesign",
+   "target": "t-standardization",
+   "predicate": "追求",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-standardization",
+   "target": "t-visual-lang",
+   "predicate": "支撑",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-rationalism",
+   "target": "t-grid",
+   "predicate": "依托",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-formfunction",
+   "target": "t-functionalism",
+   "predicate": "继承",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-formfunction",
+   "target": "w-sbb-clock",
+   "predicate": "体现",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-machineaesth",
+   "target": "i-bauhaus",
+   "predicate": "教育分歧",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-arttech",
+   "target": "i-bauhaus",
+   "predicate": "核心理念",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-arttech",
+   "target": "t-rationalism",
+   "predicate": "相通",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-negspace",
+   "target": "t-grid",
+   "predicate": "依托",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-negspace",
+   "target": "t-minimalism",
+   "predicate": "相近",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-photomontage",
+   "target": "c-postmodern",
+   "predicate": "被吸收",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-homogenization",
+   "target": "t-globalization",
+   "predicate": "后果",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-homogenization",
+   "target": "c-ethnicity",
+   "predicate": "催生反思",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-humanism",
+   "target": "w-univers",
+   "predicate": "体现",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-humanism",
+   "target": "t-swissstyle",
+   "predicate": "修正",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-symmetry",
+   "target": "c-japan-modern",
+   "predicate": "体现",
+   "kind": "explicit"
+  },
+  {
+   "source": "t-symmetry",
+   "target": "t-grid",
+   "predicate": "本土化",
+   "kind": "explicit"
+  },
+  {
+   "source": "w-univers",
+   "target": "t-sansserif",
+   "predicate": "代表",
+   "kind": "explicit"
+  },
+  {
+   "source": "w-univers",
+   "target": "p-ruder",
+   "predicate": "使用",
+   "kind": "explicit"
+  },
+  {
+   "source": "w-sbb-clock",
+   "target": "t-swissstyle",
+   "predicate": "象征",
+   "kind": "explicit"
+  },
+  {
+   "source": "w-sk4",
+   "target": "i-braun",
+   "predicate": "产品",
+   "kind": "explicit"
+  },
+  {
+   "source": "w-sk4",
+   "target": "t-formfunction",
+   "predicate": "体现",
+   "kind": "explicit"
+  },
+  {
+   "source": "w-ulmer-hocker",
+   "target": "p-bill",
+   "predicate": "创作",
+   "kind": "explicit"
+  },
+  {
+   "source": "w-ulmer-hocker",
+   "target": "t-antiornament",
+   "predicate": "体现",
+   "kind": "explicit"
+  },
+  {
+   "source": "w-muba1964",
+   "target": "e-goodform",
+   "predicate": "延续",
+   "kind": "explicit"
+  },
+  {
+   "source": "w-muba1964",
+   "target": "t-swissstyle",
+   "predicate": "实践",
+   "kind": "explicit"
+  },
+  {
+   "source": "w-coca-japan",
+   "target": "e-tokyo1964",
+   "predicate": "借势",
+   "kind": "explicit"
+  },
+  {
+   "source": "w-coca-japan",
+   "target": "c-ethnicity",
+   "predicate": "体现",
+   "kind": "explicit"
+  },
+  {
+   "source": "e-munich1972",
+   "target": "t-grid",
+   "predicate": "采用",
+   "kind": "explicit"
+  },
+  {
+   "source": "e-munich1972",
+   "target": "w-univers",
+   "predicate": "使用",
+   "kind": "explicit"
+  },
+  {
+   "source": "e-tokyo1964",
+   "target": "c-japan-modern",
+   "predicate": "推动",
+   "kind": "explicit"
+  },
+  {
+   "source": "e-goodform",
+   "target": "t-swissstyle",
+   "predicate": "推动",
+   "kind": "explicit"
+  },
+  {
+   "source": "c-japan-modern",
+   "target": "e-japan1960",
+   "predicate": "延续",
+   "kind": "explicit"
+  },
+  {
+   "source": "c-japan-modern",
+   "target": "i-sony",
+   "predicate": "代表",
+   "kind": "explicit"
+  },
+  {
+   "source": "c-china-contemporary",
+   "target": "c-chinese-context",
+   "predicate": "包含",
+   "kind": "explicit"
+  },
+  {
+   "source": "c-ny-school",
+   "target": "t-swissstyle",
+   "predicate": "改良",
+   "kind": "explicit"
+  },
+  {
+   "source": "c-ny-school",
+   "target": "t-intlstyle",
+   "predicate": "地域变体",
+   "kind": "explicit"
+  },
+  {
+   "source": "c-ulm-style",
+   "target": "i-ulm",
+   "predicate": "形成",
+   "kind": "explicit"
+  },
+  {
+   "source": "c-ulm-style",
+   "target": "t-grid",
+   "predicate": "中心地",
+   "kind": "explicit"
   }
  ],
  "structure": {
@@ -1532,7 +2692,11 @@
      "c-modernism",
      "c-de Stijl",
      "c-constructivism",
-     "t-grid"
+     "t-grid",
+     "p-gropius",
+     "p-moholy",
+     "t-arttech",
+     "t-machineaesth"
     ]
    },
    {
@@ -1559,7 +2723,11 @@
      "p-bill",
      "t-swissstyle",
      "w-beethoven",
-     "w-ruderbook"
+     "w-ruderbook",
+     "p-rand",
+     "p-bass",
+     "p-matter",
+     "t-humanism"
     ]
    },
    {
@@ -1570,7 +2738,8 @@
      "p-hofmann",
      "p-weingart",
      "i-basel",
-     "p-schraivogel"
+     "p-schraivogel",
+     "i-newbauhaus"
     ]
    },
    {
@@ -1581,7 +2750,11 @@
      "t-grid",
      "t-leftalign",
      "p-dumbar",
-     "i-dumbar"
+     "i-dumbar",
+     "t-symmetry",
+     "t-negspace",
+     "w-sbb-clock",
+     "w-muba1964"
     ]
    },
    {
@@ -1591,7 +2764,9 @@
     "kus": [
      "t-sansserif",
      "w-helvetica",
-     "p-ruder"
+     "p-ruder",
+     "w-univers",
+     "t-infoviz"
     ]
    },
    {
@@ -1602,7 +2777,15 @@
      "t-functionalism",
      "t-minimalism",
      "t-antiornament",
-     "i-ulm"
+     "i-ulm",
+     "t-formfunction",
+     "t-systemdesign",
+     "t-standardization",
+     "t-rationalism",
+     "w-sk4",
+     "w-ulmer-hocker",
+     "i-braun",
+     "c-ulm-style"
     ]
    },
    {
@@ -1614,7 +2797,15 @@
      "i-totaldesign",
      "e-japan1960",
      "c-chinese-context",
-     "t-visual-lang"
+     "t-visual-lang",
+     "c-japan-modern",
+     "c-china-contemporary",
+     "c-ny-school",
+     "p-yanagi",
+     "i-sony",
+     "p-tanaka",
+     "e-tokyo1964",
+     "e-goodform"
     ]
    },
    {
@@ -1627,83 +2818,89 @@
      "c-popart",
      "c-postmodern",
      "p-papanek",
-     "w-realworld"
+     "w-realworld",
+     "t-vi",
+     "t-homogenization",
+     "t-photomontage",
+     "e-munich1972",
+     "w-coca-japan",
+     "t-layout"
     ]
    }
   ]
  },
  "stats": {
-  "total_nodes": 46,
-  "total_links": 56,
+  "total_nodes": 85,
+  "total_links": 125,
   "sources": 24,
   "by_type": {
-   "person": 12,
-   "institution": 6,
-   "term": 5,
-   "concept": 6,
-   "work": 4,
+   "person": 20,
+   "institution": 10,
+   "term": 8,
+   "concept": 17,
+   "work": 10,
    "publication": 3,
-   "event": 4,
-   "culture": 6
+   "event": 7,
+   "culture": 10
   },
   "by_evidence": {
-   "source_backed": 46
+   "source_backed": 85
   },
   "by_confidence": {
-   "medium": 28,
+   "medium": 38,
    "low": 10,
-   "high": 8
+   "high": 37
   },
-  "year_min": 1886,
-  "year_max": 2020,
+  "year_min": 1883,
+  "year_max": 2021,
   "top_degree": [
    [
     "t-swissstyle",
-    13
+    20
    ],
    [
     "t-grid",
-    8
+    13
    ],
    [
     "t-intlstyle",
+    7
+   ],
+   [
+    "t-sansserif",
+    7
+   ],
+   [
+    "c-japan-modern",
+    7
+   ],
+   [
+    "i-bauhaus",
     6
    ],
    [
     "p-ruder",
+    6
+   ],
+   [
+    "c-ethnicity",
+    6
+   ],
+   [
+    "t-vi",
+    6
+   ],
+   [
+    "c-modernism",
+    5
+   ],
+   [
+    "t-functionalism",
     5
    ],
    [
     "p-weingart",
     5
-   ],
-   [
-    "t-sansserif",
-    4
-   ],
-   [
-    "t-functionalism",
-    4
-   ],
-   [
-    "p-crouwel",
-    4
-   ],
-   [
-    "c-modernism",
-    3
-   ],
-   [
-    "p-johnson",
-    3
-   ],
-   [
-    "i-basel",
-    3
-   ],
-   [
-    "c-chinese-context",
-    3
    ]
   ],
   "structure": {
@@ -1711,7 +2908,7 @@
    "dimensions": 3,
    "themes": 5,
    "topics": 9,
-   "kus_in_topics": 42,
+   "kus_in_topics": 79,
    "topics_in_themes": 9,
    "themes_in_domains": 5
   },
