@@ -418,8 +418,8 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p>以 GitHub 仓库 Swiss-Style 的文献 Markdown 为来源，遵循《知识蒸馏系统搭建手册》：Agent 做语义（分类、准入、建卡、证据、判读、发现），脚本做机械（校验、索引、统计、图谱）。知识元之间连关系，关系再涌现主题结构。</p>
       <div class="hero-meta">
         <span class="chip">来源 <b id="ovSrc">24</b> 篇</span>
-        <span class="chip">知识元 <b id="ovNode">46</b> 个</span>
-        <span class="chip">关系 <b id="ovRel">56</b> 条</span>
+        <span class="chip">知识元 <b id="ovNode">85</b> 个</span>
+        <span class="chip">关系 <b id="ovRel">125</b> 条</span>
         <span class="chip">年份跨度 <b id="ovYear">1886–2020</b></span>
         <span class="chip">门禁 <b style="color:var(--mint)">机械通过</b></span>
       </div>
@@ -451,10 +451,10 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="sec-title"><h2>有效性说明</h2><small>VALIDITY & LIMITS</small></div>
       <div class="panel">
         <ul>
-          <li><b style="color:var(--ice)">证据状态</b>：全部 <span id="ovEvCount">46</span> 个知识元均有可回访来源定位，判为 <span class="pill ev">source_backed</span>；单源一律封顶，不越级为独立核实。</li>
-          <li><b style="color:var(--ice)">置信度</b>按独立性与一致性判定，不按来源数量机械推导：<span class="pill cf-high">high 8</span> <span class="pill cf-medium">medium 28</span> <span class="pill cf-low">low 10</span>。</li>
+          <li><b style="color:var(--ice)">证据状态</b>：全部 <span id="ovEvCount">85</span> 个知识元均有可回访来源定位，判为 <span class="pill ev">source_backed</span>；单源一律封顶，不越级为独立核实。</li>
+          <li><b style="color:var(--ice)">置信度</b>按独立性与一致性判定，不按来源数量机械推导：<span class="pill cf-high" id="cfHigh">high 37</span> <span class="pill cf-medium" id="cfMedium">medium 38</span> <span class="pill cf-low" id="cfLow">low 10</span>。</li>
           <li><b style="color:var(--ice)">OCR 局限</b>：4 篇扫描件为页面渲染转写，个别字词可能有误差；引文用于定位与核对，正式引用请以原 PDF 为准。</li>
-          <li><b style="color:var(--ice)">关系边界</b>：<span id="ovRelText">56</span> 条关系均为文献明示或强语义支持，禁用泛关联谓词；改内容或来源即需重新判读。</li>
+          <li><b style="color:var(--ice)">关系边界</b>：<span id="ovRelText">125</span> 条关系均为文献明示或强语义支持，禁用泛关联谓词；改内容或来源即需重新判读。</li>
           <li><b style="color:var(--ice)">结构涌现</b>：9 Topic → 5 Theme → 3 Dimension → 3 Domain 由知识元语义发现，非预设树状分类；一个 KU 可属多个 Topic。</li>
         </ul>
       </div>
@@ -465,8 +465,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <section class="view graph-view" id="view-graph">
     <div class="graph-topbar">
       <div class="graph-metrics">
-        <span>节点 <b id="gNode">46</b></span><span class="divider"></span>
-        <span>关系 <b id="gLink">56</b></span><span class="divider"></span>
+        <span>节点 <b id="gNode">85</b></span><span class="divider"></span>
+        <span>关系 <b id="gLink">125</b></span><span class="divider"></span>
         <span id="gFilter">全部类型</span>
       </div>
       <div class="graph-tools">
@@ -586,7 +586,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <section class="view" id="view-structure"><div class="wrap">
     <div class="sec-title"><h2>知识结构</h2><small>KU → TOPIC → THEME → DIMENSION → DOMAIN</small></div>
     <div class="chain">
-      <span class="lvl"><b>KU</b> <span id="stKu">46</span></span><span class="arw">→</span>
+      <span class="lvl"><b>KU</b> <span id="stKu">85</span></span><span class="arw">→</span>
       <span class="lvl"><b>TOPIC</b> 9</span><span class="arw">→</span>
       <span class="lvl"><b>THEME</b> 5</span><span class="arw">→</span>
       <span class="lvl"><b>DIMENSION</b> 3</span><span class="arw">→</span>
@@ -688,6 +688,9 @@ function fillOverview(){
   document.getElementById('headerStat').textContent=STATS.total_nodes+' KU · '+STATS.total_links+' REL';
   document.getElementById('ovEvCount').textContent=STATS.total_nodes;
   document.getElementById('ovRelText').textContent=STATS.total_links;
+  document.getElementById('cfHigh').textContent='high '+(STATS.by_confidence.high||0);
+  document.getElementById('cfMedium').textContent='medium '+(STATS.by_confidence.medium||0);
+  document.getElementById('cfLow').textContent='low '+(STATS.by_confidence.low||0);
   document.getElementById('stKu').textContent=STATS.total_nodes;
 
   const m=[
