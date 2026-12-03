@@ -1,4 +1,4 @@
-# Swiss Style 文献知识库
+# Swiss Style 知识库
 
 国际主义风格 / 瑞士风格（International Typographic Style）研究文献合集。
 
