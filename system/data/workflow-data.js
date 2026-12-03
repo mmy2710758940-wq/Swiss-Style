@@ -40,7 +40,7 @@ window.KDS_WORKFLOW_DATA = {
 
     { id:'06', stage:2, title:'Q · CLASSIFY INTENT', zh:'意图识别', color:'#497cff',
       desc:'将查询判读为知识检索/蒸馏意图，并指向最相关的知识元（按图谱度中心性排序）。',
-      kb:{note:'意图识别结果对接 t-swissstyle（度 13）等中心知识元', kus:['t-swissstyle','t-grid','t-intlstyle'], srcs:['S02','S04']},
+      kb:{note:'意图识别结果对接 t-swissstyle（度 20）等中心知识元', kus:['t-swissstyle','t-grid','t-intlstyle'], srcs:['S02','S04']},
       fields:[['intent','knowledge_query','text',null,'分类得到的意图'],['top_degree',{ref:'topDegree'},'numeric',13,'最高度知识元的连接数'],['candidates',{ref:'typeCount',t:'concept'},'numeric',12,'候选概念类知识元'],['state',{ref:'idleText'},'text',null,'识别状态']] },
     { id:'07', stage:2, title:'Q · SELECT STRATEGY', zh:'策略选择', color:'#e56ed8',
       desc:'选择手册的 9 步蒸馏流水线作为执行计划，并启用证据与关系门禁。',
@@ -60,7 +60,7 @@ window.KDS_WORKFLOW_DATA = {
       kb:{note:'检索域为 markdown/ 24 篇与 graph.json 85 个知识元', kus:['t-swissstyle','p-ruder','p-brockmann','i-bauhaus'], srcs:['S02','S04','S05','S06']},
       fields:[['top_k',{ref:'sources'},'numeric',24,'返回条数（=文献数）'],['matched',0,'numeric',24,'命中文献数'],['units_hit',0,'numeric',85,'命中知识元数'],['state',{ref:'idleText'},'text',null,'检索状态']] },
     { id:'11', stage:3, title:'SCORE · RANK', zh:'证据排序', color:'#35d9ff',
-      desc:'按证据置信度排序：high 8 / medium 28 / low 10；覆盖率按带证据知识元计算。',
+      desc:'按证据置信度排序：high 37 / medium 38 / low 10；覆盖率按带证据知识元计算。',
       kb:{note:'置信度分布来自 graph.json stats.by_confidence', kus:['t-grid','t-sansserif','t-functionalism'], srcs:['S02','S07']},
       fields:[['confidence_high',{ref:'confHigh'},'numeric',12,'高置信度知识元'],['confidence_medium',{ref:'confMedium'},'numeric',28,'中置信度知识元'],['coverage',0,'ratio',1,'证据覆盖率'],['ranked',false,'bool',null,'是否完成排序']] },
     { id:'12', stage:3, title:'GATE · TOOLS', zh:'关系门禁', color:'#9570ff',
