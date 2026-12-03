@@ -4,6 +4,8 @@
 
 由 `国际主义风格` 文件夹中的 24 份 PDF 转换而来，正文以 Markdown 保存，便于检索、摘录与知识库沉淀。
 
+> **知识蒸馏工作台**：本库已搭建可交互的知识元系统（46 知识元 / 56 关系 / 散点式动态思维导图 / 时间轴演化回放），见 [`system/index.html`](system/index.html)，说明见 [`system/README.md`](system/README.md)。双击 HTML 即可离线运行。
+
 ## 文献索引
 
 | 序号 | 文献 |
