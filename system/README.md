@@ -4,7 +4,7 @@
 
 ## 打开方式
 
-直接打开 `index.html` 即可离线运行：D3、图谱数据和工作流数据都已内联在这一个 HTML 里，不依赖同目录的 `data/` 或 `vendor/`，所以从聊天预览、单文件副本或任意路径打开都不会出现「数据未加载」。需要修改页面时编辑 `index.modular.html`，再运行 `python scripts/bundle.py` 重新生成 `index.html`。
+仓库根目录的 `国际主义风格知识系统.html` 是唯一主页面，直接双击即可离线运行：D3、图谱数据和工作流数据都已内联在这一个 HTML 里，不依赖 `system/data/` 或 `system/vendor/`，所以从聊天预览、单文件副本或任意路径打开都不会出现「数据未加载」。需要修改页面时编辑 `index.modular.html`，再在 `system/` 目录运行 `python scripts/bundle.py`，脚本会重新生成仓库根目录的 `国际主义风格知识系统.html`。
 
 ## 系统包含
 
@@ -29,7 +29,6 @@
 
 ```
 system/
-├── index.html                 单页工作台成品（D3 + 数据全部内联，单文件即可打开）
 ├── index.modular.html         可编辑源码（外链 data/ 与 vendor/，需 bundle 后才生效）
 ├── data/
 │   ├── knowledge-units.json   语义数据源（Agent 撰写，唯一事实源）
@@ -38,7 +37,7 @@ system/
 │   └── workflow-data.js       知识库驱动的工作流数据（window.KDS_WORKFLOW_DATA；{ref:...} 由 graph.json 统计解析）
 ├── scripts/
 │   ├── build.py               机械派生：统计/校验/索引（不判语义）
-│   └── bundle.py              把 index.modular.html 与数据/D3 内联打包成 index.html
+│   └── bundle.py              把 index.modular.html 与数据/D3 内联打包成仓库根目录的「国际主义风格知识系统.html」
 ├── vendor/
 │   └── d3.v7.9.0.min.js       本地 D3（离线可用，含 LICENSE）
 └── README.md
