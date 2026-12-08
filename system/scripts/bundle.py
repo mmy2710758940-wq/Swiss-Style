@@ -2,14 +2,14 @@
 
 用法：python scripts/bundle.py
 输入：index.modular.html、data/graph-data.js、data/workflow-data.js、vendor/d3.v7.9.0.min.js
-输出：index.html（D3 与数据全部内联，单独一个文件即可在任何预览方式下打开）
+输出：../国际主义风格知识系统.html（仓库根目录主页面，D3 与数据全部内联，单独一个文件即可在任何预览方式下打开）
 """
 
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "index.modular.html"
-OUTPUT = ROOT / "index.html"
+OUTPUT = ROOT.parent / "国际主义风格知识系统.html"
 ASSETS = [
     "vendor/d3.v7.9.0.min.js",
     "data/graph-data.js",
